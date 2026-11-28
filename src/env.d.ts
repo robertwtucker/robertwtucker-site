@@ -11,3 +11,11 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
+
+type ThemeSetting = 'light' | 'dark' | 'system'
+
+/** Defined by the inline theme init script in BaseHead.astro. */
+interface Window {
+  __setTheme(theme: ThemeSetting): void
+  __getTheme(): ThemeSetting
+}

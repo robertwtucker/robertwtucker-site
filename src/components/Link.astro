@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'a'>
+
+// Like the old Next Link wrapper: `break-words` unless the caller passes its own class.
+const { href, class: className = 'break-words', ...rest } = Astro.props
+const url = String(href ?? '')
+const isInternal = url.startsWith('/') || url.startsWith('#')
+---
+
+{isInternal ? (
+  <a class={className} href={url} {...rest}>
+    <slot />
+  </a>
+) : (
+  <a class={className} target="_blank" rel="noopener noreferrer" href={url} {...rest}>
+    <slot />
+  </a>
+)}

@@ -1,0 +1,66 @@
+---
+import Link from './Link.astro'
+import ThemeSwitch from './ThemeSwitch.astro'
+import MobileNav from './MobileNav.astro'
+import headerNavLinks from '@/config/nav'
+import { site } from '@/config/site'
+
+const path = Astro.url.pathname
+// Nav hrefs end in "/", so a prefix match also covers child pages (/blog/page/2/, posts).
+const isActive = (href: string) => path === href || path.startsWith(href)
+---
+
+<header
+  class:list={[
+    'flex w-full items-center justify-between bg-white py-6 dark:bg-gray-950',
+    site.stickyNav && 'sticky top-0 z-50',
+  ]}
+>
+  <Link href="/" aria-label={site.headerTitle}>
+    <img
+      src="/static/images/avatar.jpg"
+      alt=""
+      width="36"
+      height="36"
+      fetchpriority="high"
+      class="rounded-full border border-gray-200 dark:border-gray-700"
+    />
+  </Link>
+  <div class="flex items-center space-x-4 leading-5 sm:-mr-6 sm:space-x-6">
+    <div class="no-scrollbar hidden max-w-40 items-center gap-x-4 overflow-x-auto sm:flex md:max-w-72 lg:max-w-96">
+      {headerNavLinks.map((link) => (
+        <Link
+          href={link.href}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+          class:list={[
+            'hover:text-primary-700 dark:hover:text-primary-300 m-1 font-medium hover:underline hover:decoration-1 hover:underline-offset-[6px]',
+            isActive(link.href)
+              ? 'text-primary-700 dark:text-primary-300 underline decoration-1 underline-offset-[6px]'
+              : 'text-gray-900 dark:text-gray-100',
+          ]}
+        >
+          {link.title}
+        </Link>
+      ))}
+    </div>
+    <!-- Wired to Pagefind in Phase 6 -->
+    <button type="button" aria-label="Search" data-search-trigger>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="hover:text-primary-500 dark:hover:text-primary-400 h-6 w-6 text-gray-900 dark:text-gray-100"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
+        ></path>
+      </svg>
+    </button>
+    <ThemeSwitch />
+    <MobileNav />
+  </div>
+</header>

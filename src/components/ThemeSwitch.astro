@@ -1,0 +1,202 @@
+---
+// Light/Dark/System menu: native popover + menuitemradio items. Same look as the old
+// shadcn/Base UI dropdown; the theme itself is applied by the init script in BaseHead.
+const sunPath =
+  'M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z'
+const moonPath = 'M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z'
+
+const items = [
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+  { value: 'system', label: 'System' },
+] as const
+---
+
+<div class="flex items-center">
+  <button
+    type="button"
+    id="theme-trigger"
+    popovertarget="theme-menu"
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-label="Theme switcher"
+    class="hover:text-primary-500 dark:hover:text-primary-400 flex items-center justify-center"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      class="h-6 w-6 dark:hidden"
+    >
+      <path fill-rule="evenodd" d={sunPath} clip-rule="evenodd"></path>
+    </svg>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      class="hidden h-6 w-6 dark:block"
+    >
+      <path d={moonPath}></path>
+    </svg>
+  </button>
+  <div
+    id="theme-menu"
+    popover
+    role="menu"
+    aria-label="Theme"
+    tabindex="-1"
+    class="bg-popover text-popover-foreground ring-foreground/10 inset-auto m-0 w-32 min-w-32 overflow-hidden rounded-md border-0 p-1 shadow-md ring-1 outline-none"
+  >
+    {items.map(({ value, label }) => (
+      <div
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-theme-value={value}
+        class="group focus:bg-primary-600 focus:**:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none focus:text-white"
+      >
+        <span class="pointer-events-none invisible absolute right-2 flex items-center justify-center group-aria-checked:visible">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-4"
+          >
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </span>
+        {value === 'light' && (
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            class="pointer-events-none size-4 shrink-0"
+          >
+            <path fill-rule="evenodd" d={sunPath} clip-rule="evenodd" />
+          </svg>
+        )}
+        {value === 'dark' && (
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            class="pointer-events-none size-4 shrink-0"
+          >
+            <path d={moonPath} />
+          </svg>
+        )}
+        {value === 'system' && (
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="pointer-events-none size-4 shrink-0"
+          >
+            <rect x="3" y="3" width="14" height="10" rx="2" ry="2" />
+            <line x1="7" y1="17" x2="13" y2="17" />
+            <line x1="10" y1="13" x2="10" y2="17" />
+          </svg>
+        )}
+        {label}
+      </div>
+    ))}
+  </div>
+  <script>
+    const trigger = document.getElementById('theme-trigger') as HTMLButtonElement
+    const menu = document.getElementById('theme-menu') as HTMLElement
+    const items = [...menu.querySelectorAll<HTMLElement>('[role="menuitemradio"]')]
+
+    menu.addEventListener('beforetoggle', (event) => {
+      const open = (event as ToggleEvent).newState === 'open'
+      trigger.setAttribute('aria-expanded', String(open))
+      if (!open) return
+      // Anchor below the trigger, right-aligned, 4px gap (the header is sticky, so fixed works).
+      const rect = trigger.getBoundingClientRect()
+      menu.style.top = `${rect.bottom + 4}px`
+      menu.style.right = `${document.documentElement.clientWidth - rect.right}px`
+      const current = window.__getTheme()
+      for (const item of items) {
+        item.setAttribute('aria-checked', String(item.dataset.themeValue === current))
+      }
+    })
+    menu.addEventListener('toggle', (event) => {
+      if ((event as ToggleEvent).newState === 'open') menu.focus()
+    })
+    window.addEventListener('resize', () => menu.hidePopover())
+
+    const choose = (item: HTMLElement) => {
+      window.__setTheme(item.dataset.themeValue as ThemeSetting)
+      menu.hidePopover()
+      trigger.focus()
+    }
+
+    for (const item of items) {
+      item.addEventListener('click', () => choose(item))
+      // Pointer moves the highlight, as in the old menu.
+      item.addEventListener('pointermove', () => item.focus({ preventScroll: true }))
+    }
+    menu.addEventListener('pointerleave', () => menu.focus({ preventScroll: true }))
+
+    menu.addEventListener('keydown', (event) => {
+      const index = items.indexOf(document.activeElement as HTMLElement)
+      const last = items.length - 1
+      const focusAt = (i: number) => items[i].focus()
+      switch (event.key) {
+        case 'ArrowDown':
+          focusAt(index < 0 || index === last ? 0 : index + 1)
+          break
+        case 'ArrowUp':
+          focusAt(index <= 0 ? last : index - 1)
+          break
+        case 'Home':
+          focusAt(0)
+          break
+        case 'End':
+          focusAt(last)
+          break
+        case 'Enter':
+        case ' ':
+          if (index >= 0) choose(items[index])
+          break
+        case 'Tab':
+          menu.hidePopover()
+          return
+        default:
+          return
+      }
+      event.preventDefault()
+    })
+  </script>
+</div>
+
+<style>
+  /* Open/close like the old menu: fade + zoom from 95% + slide 0.5rem, 100ms. */
+  #theme-menu {
+    transform-origin: top right;
+    opacity: 0;
+    transform: translateY(-0.5rem) scale(0.95);
+    transition:
+      opacity 100ms,
+      transform 100ms,
+      overlay 100ms allow-discrete,
+      display 100ms allow-discrete;
+  }
+  #theme-menu:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    #theme-menu:popover-open {
+      opacity: 0;
+      transform: translateY(-0.5rem) scale(0.95);
+    }
+  }
+</style>
