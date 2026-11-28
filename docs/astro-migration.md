@@ -295,11 +295,11 @@ Use `git mv` for every content and data file so post history is preserved.
    - Drop the dead keys (newsletter, algolia, plausible, and the other commented-out keys).
    - Make it the **single source of author identity**: `author` (name), and the social links `github`, `linkedin`, `bluesky`, and `x`. Drop the `twitter` URL from the old author frontmatter; `x` replaces it.
    - Add `email` if you want the footer mail icon and the RSS `managingEditor`/`webMaster` fields. Otherwise omit those RSS fields (see §4).
-   - Rename env vars to Astro's convention, and **update them in Vercel project settings**:
+   - Rename env vars to Astro's convention. In Vercel, **add** the new names (all environments) alongside the old ones; don't rename in place, or the Next site on `master` loses them on its next deploy. Delete the old names after cutover (Phase 10).
      - `NEXT_UMAMI_ID` → `PUBLIC_UMAMI_ID`
      - `NEXT_PUBLIC_GISCUS_*` → `PUBLIC_GISCUS_*`
      - `NEXT_PUBLIC_TELEMETRYDECK_APP_ID` → `PUBLIC_TELEMETRYDECK_APP_ID`
-   - Read the env vars with `import.meta.env.PUBLIC_*`. Read `VERCEL_ENV` at build time for TelemetryDeck test mode.
+   - Read the env vars with `import.meta.env.PUBLIC_*`. For TelemetryDeck test mode, read `PUBLIC_VERCEL_ENV`, the system variable Vercel exposes to Astro builds (the Next site uses `NEXT_PUBLIC_VERCEL_ENV`).
 5. `git mv` `data/headerNavLinks.ts`, `projectsData.ts`, and `talksData.ts` into `src/config/` and `src/data/`.
 6. Trim `src/content/about.md` frontmatter to page-specific fields only: `avatar`, `occupation`, `company`. Remove `name` and the social links, which now come from `site.ts`.
 
@@ -414,9 +414,9 @@ Port these in order. Each one should match its baseline screenshot.
      - Add the Pagefind needs (`'wasm-unsafe-eval'` for its WASM).
      - Keep `giscus.app` and `cloud.umami.is`, and add `nom.telemetrydeck.com` to `connect-src` if `connect-src` is narrowed from `*`.
    - Alternative: Astro 6's built-in CSP API (`security.csp`) hashes inline scripts and is portable to S3/CloudFront later. HSTS, X-Frame-Options, and the other headers still need `vercel.json` or the CDN.
-2. In the Vercel dashboard (manual; Robert does this):
-   - Framework preset: Astro. Output directory: `dist`. Build command: `pnpm build`.
-   - Rename the env vars (Phase 2.4).
+2. Framework and build settings go in `vercel.json` on the branch (`"framework": "astro"`, `"buildCommand": "pnpm build"`, `"outputDirectory": "dist"`), **not** the dashboard: the dashboard preset is project-wide, so changing it before merge would break `master`'s Next builds.
+3. In the Vercel dashboard (manual; Robert does this):
+   - Add the `PUBLIC_*` env vars alongside the old ones (Phase 2.4).
    - Confirm the preview deployment of the branch works before merging.
 
 **Checkpoint:** the Vercel preview deploy serves every baseline route with a 200, the headers are present (check with `curl -I`), and nothing reports CSP violations in the console.
@@ -462,7 +462,8 @@ Port these in order. Each one should match its baseline screenshot.
 1. Merge `astro-migration` → `master` after the Vercel preview passes Phase 9.
 2. Watch the production deploy. Spot-check the top pages, `/feed.xml`, and `/sitemap.xml`, and check that Umami and TelemetryDeck receive hits.
 3. Resubmit the sitemap in Google Search Console (optional).
-4. Rollback plan: the previous Vercel deployment can be promoted in one click.
+4. After production is confirmed, delete the old `NEXT_UMAMI_ID` and `NEXT_PUBLIC_*` env vars in Vercel, and optionally switch the dashboard framework preset to Astro to match `vercel.json`. Keep `ENABLE_EXPERIMENTAL_COREPACK` and `COREPACK_ENABLE_STRICT` (they pin pnpm via `packageManager`).
+5. Rollback plan: the previous Vercel deployment can be promoted in one click. Keep the old env vars until you're past the point of rolling back.
 
 ---
 
