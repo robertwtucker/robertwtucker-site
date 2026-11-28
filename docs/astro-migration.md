@@ -474,7 +474,7 @@ Port these in order. Each one should match its baseline screenshot.
 3. Resubmit the sitemap in Google Search Console (optional).
 4. After production is confirmed, delete the old `NEXT_UMAMI_ID` and `NEXT_PUBLIC_*` env vars in Vercel, and optionally switch the dashboard framework preset to Astro to match `vercel.json`. Keep `ENABLE_EXPERIMENTAL_COREPACK` and `COREPACK_ENABLE_STRICT` (they pin pnpm via `packageManager`).
 5. Rollback plan: the previous Vercel deployment can be promoted in one click. Keep the old env vars until you're past the point of rolling back.
-6. Close #297 (katex hold; katex is gone). Update the Claude memories that describe the Next setup (pliny overrides, shadcn build dep, Contentlayer-in-dev, `@next/third-parties`).
+6. #297 (katex hold) and #315 (qs/postcss-selector-parser pins) close via the PR. Update the Claude memories that describe the Next setup (pliny overrides, shadcn build dep, Contentlayer-in-dev, `@next/third-parties`).
 
 ---
 
@@ -490,6 +490,11 @@ Port these in order. Each one should match its baseline screenshot.
 
 ## 5. Follow-ups (out of scope)
 
-- Move hosting to S3 + CloudFront (flat-rate Free plan). Needs a CloudFront Function for `/path/` → `/path/index.html`, a response-headers policy for the security headers, and a GitHub Actions deploy with OIDC.
-- Move post images into `src/assets/` and use `astro:assets` `<Image>` for optimized responsive images.
-- Consider Astro's `<ClientRouter />` (view transitions) for smoother page navigation.
+Filed as GitHub issues at plan close:
+
+- #321: move hosting to S3 + CloudFront
+- #322: optimize post images with `astro:assets`
+- #323: consider `<ClientRouter />` (view transitions)
+- #324: upgrade pnpm 10 → 12
+- #320: broken links in older posts (found by the Phase 9 link check)
+- #317, #318, #319: Astro defaults overridden for parity (see §0)
