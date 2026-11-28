@@ -1,0 +1,234 @@
+
+  <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+      <title>Eclectic Developer</title>
+      <link>https://robertwtucker.com/blog</link>
+      <description>Notes on AI-native development for the technical middle.</description>
+      <language>en-us</language>
+      <managingEditor>undefined (Robert Tucker)</managingEditor>
+      <webMaster>undefined (Robert Tucker)</webMaster>
+      <lastBuildDate>Mon, 16 Nov 2026 00:00:00 GMT</lastBuildDate>
+      <atom:link href="https://robertwtucker.com/feed.xml" rel="self" type="application/rss+xml"/>
+      
+  <item>
+    <guid>https://robertwtucker.com/blog/prod-has-no-test-data</guid>
+    <title>Prod has no test data</title>
+    <link>https://robertwtucker.com/blog/prod-has-no-test-data</link>
+    <description>My first production bug, at Pennzoil in the early &#39;90s, came from a read that returned nothing. Test and staging were full of data; prod on its first day had none. 30-plus years later, the AI assistant I build with writes against whatever it can see, which makes remembering that prod has no test data part of my job.</description>
+    <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>ai</category><category>generalist-integrator</category><category>mcp</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/a-green-check-that-checks-nothing</guid>
+    <title>A green check that checks nothing</title>
+    <link>https://robertwtucker.com/blog/a-green-check-that-checks-nothing</link>
+    <description>v0.6 of para-vault-mcp was about absence: a broken project file shouldn&#39;t vanish quietly. Shipping it turned up a run of checks that passed while checking nothing, some of them mine. The cheap fix is to make a check fail on purpose before you trust it passing.</description>
+    <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>ai</category><category>mcp</category><category>para-vault-mcp</category><category>lab-note</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/the-truck-never-stopped-talking</guid>
+    <title>The truck never stopped talking</title>
+    <link>https://robertwtucker.com/blog/the-truck-never-stopped-talking</link>
+    <description>I borrowed a friend&#39;s beat-up pickup to empty a storage unit, and drove a stick shift for the first time since 1993. Back in my automatic afterward, my attention wandered off inside 4 minutes. The truck never stopped telling me what it was doing, and that turned out to be the same thing two of my releases this summer were about: a tool that reports its state while the work happens.</description>
+    <pubDate>Fri, 09 Oct 2026 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>ai</category><category>generalist-integrator</category><category>para-vault-mcp</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/the-pointer-we-turned-into-a-log</guid>
+    <title>The pointer we turned into a log</title>
+    <link>https://robertwtucker.com/blog/the-pointer-we-turned-into-a-log</link>
+    <description>The next-action field in a project&#39;s frontmatter is supposed to be an executable pointer, two or three lines. Mine grew to 5,600 characters — added to a little at a time by my own agent, every single addition reasonable — until it went stale a full day behind the log sitting right below it. Co-maintained systems fail in ways neither party produces alone.</description>
+    <pubDate>Sun, 16 Aug 2026 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>ai</category><category>mcp</category><category>para-vault-mcp</category><category>lab-note</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/stale-state-cant-hide</guid>
+    <title>Stale state can&#39;t hide</title>
+    <link>https://robertwtucker.com/blog/stale-state-cant-hide</link>
+    <description>My daily review ran clean against a version of my day that was hours out of date. The tool had handed back a path to the note instead of the note, and a path is an invitation to skip the read. v0.5 of para-vault-mcp is about freshness: make the tool defeat the cache instead of asking the caller to remember.</description>
+    <pubDate>Tue, 04 Aug 2026 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>ai</category><category>mcp</category><category>para-vault-mcp</category><category>lab-note</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/make-the-silence-loud</guid>
+    <title>Make the silence loud</title>
+    <link>https://robertwtucker.com/blog/make-the-silence-loud</link>
+    <description>A find_project query returned an empty array, and the LLM confidently told the user they had nothing — while four projects sat invisible behind one line of unquoted YAML. v0.4 of para-vault-mcp is about silences: wrong-but-confident answers, and the review discipline that fixes them even below the public bar.</description>
+    <pubDate>Fri, 03 Jul 2026 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>ai</category><category>mcp</category><category>para-vault-mcp</category><category>lab-note</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/compensation-tells-you-what-your-job-actually-is</guid>
+    <title>Compensation tells you what your job actually is</title>
+    <link>https://robertwtucker.com/blog/compensation-tells-you-what-your-job-actually-is</link>
+    <description>Twenty years ago, a manager told me the fix I&#39;d written to save a deal was a mistake. He wasn&#39;t wrong about the system — but my comp plan paid on closes, and the comp plan is the contract that tells you what your job actually is.</description>
+    <pubDate>Wed, 24 Jun 2026 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>presales</category><category>generalist-integrator</category><category>ai</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/the-review-composed-the-tool</guid>
+    <title>The review composed the tool</title>
+    <link>https://robertwtucker.com/blog/the-review-composed-the-tool</link>
+    <description>Two of para-vault-mcp&#39;s tools just absorbed three Bash ops I was running every evening to start the daily review. The shape they took came from the review, not the vault.</description>
+    <pubDate>Tue, 16 Jun 2026 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>ai</category><category>mcp</category><category>para-vault-mcp</category><category>lab-note</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/two-surfaces-of-truth-one-quiet-correction</guid>
+    <title>Two surfaces of truth, one quiet correction</title>
+    <link>https://robertwtucker.com/blog/two-surfaces-of-truth-one-quiet-correction</link>
+    <description>I asked my own MCP a routine question and it caught me lying to myself. The thing worth writing about isn&#39;t that the MCP worked — it&#39;s which thing it got right.</description>
+    <pubDate>Wed, 10 Jun 2026 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>ai</category><category>mcp</category><category>para-vault-mcp</category><category>lab-note</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/senior-generalist-as-forward-deployed-engineer</guid>
+    <title>The senior generalist as Forward Deployed Engineer</title>
+    <link>https://robertwtucker.com/blog/senior-generalist-as-forward-deployed-engineer</link>
+    <description>Forward Deployed Engineer is having a moment. The discourse is missing a cohort that has been doing audit-integrate-deploy-stay work for twenty years. AI did not create the role. It unblocked us.</description>
+    <pubDate>Wed, 03 Jun 2026 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>ai</category><category>fde</category><category>generalist-integrator</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/tool-surface-is-downstream-of-workflow</guid>
+    <title>Tool surface is downstream of workflow</title>
+    <link>https://robertwtucker.com/blog/tool-surface-is-downstream-of-workflow</link>
+    <description>I shipped one tool with a parameter. Eighteen hours later I split it into three. A day after that, I deleted one of the three. The lesson is that tool surface follows real use, not design.</description>
+    <pubDate>Mon, 25 May 2026 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>ai</category><category>mcp</category><category>para-vault-mcp</category><category>lab-note</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/turning-the-lights-back-on</guid>
+    <title>Turning the lights back on</title>
+    <link>https://robertwtucker.com/blog/turning-the-lights-back-on</link>
+    <description>Reopening the blog as a generalist-integrator figuring out what AI means for people like me — the ones who connect things rather than ship from inside a single platform team.</description>
+    <pubDate>Wed, 20 May 2026 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>generalist-integrator</category><category>ai</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/kfinder-published</guid>
+    <title>There&#39;s an app for that</title>
+    <link>https://robertwtucker.com/blog/kfinder-published</link>
+    <description>My KFinder app was finally published in the App Store.</description>
+    <pubDate>Sat, 23 Nov 2024 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>ios</category><category>software development</category><category>swift</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/unix-timestamps</guid>
+    <title>Generating Unix Timestamps for API Requests</title>
+    <link>https://robertwtucker.com/blog/unix-timestamps</link>
+    <description>A quick note to self re: how to generate unix timestamps.</description>
+    <pubDate>Thu, 13 Jul 2023 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>integration</category><category>how-to</category><category>javascript</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/ai-blogging</guid>
+    <title>An AI-Assisted Blog Post</title>
+    <link>https://robertwtucker.com/blog/ai-blogging</link>
+    <description>How I used Mem to create a blog post.</description>
+    <pubDate>Sun, 08 Jan 2023 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>ai</category><category>git</category><category>how-to</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/git-mv-with-history</guid>
+    <title>Preserving History When Moving Files in Git</title>
+    <link>https://robertwtucker.com/blog/git-mv-with-history</link>
+    <description>A retrospective of how I moved files between Git repos while preserving history.</description>
+    <pubDate>Thu, 27 Jan 2022 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>git</category><category>how-to</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/scaler2kafka</guid>
+    <title>Sending Output from Inspire Scaler to Apache Kafka</title>
+    <link>https://robertwtucker.com/blog/scaler2kafka</link>
+    <description>Further PoC work to demonstrate producing Kafka messages from Inspire Scaler.</description>
+    <pubDate>Sun, 02 Jan 2022 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>integration</category><category>quadient</category><category>kafka</category><category>apache-camel</category><category>java</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/inspire-days-2021</guid>
+    <title>🔗 Presentation: Go the Distance with Inspire Scaler</title>
+    <link>https://robertwtucker.com/blog/inspire-days-2021</link>
+    <description>Video presentation from Inspire Days 2020 (Quadient&#39;s virtual user conference).</description>
+    <pubDate>Fri, 17 Dec 2021 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>speaking</category><category>quadient</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/inspire-days-2020</guid>
+    <title>🔗 Presentation: Inspire Scaler — What&#39;s in it for me?</title>
+    <link>https://robertwtucker.com/blog/inspire-days-2020</link>
+    <description>Video presentation from Inspire Days 2020 (Quadient&#39;s virtual user conference).</description>
+    <pubDate>Fri, 30 Oct 2020 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>speaking</category><category>quadient</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/kafka2scaler</guid>
+    <title>Integrating Apache Kafka and Inspire Scaler</title>
+    <link>https://robertwtucker.com/blog/kafka2scaler</link>
+    <description>A proof of concept integration of Apache Kafka with Inspire Scaler.</description>
+    <pubDate>Fri, 09 Aug 2019 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>integration</category><category>quadient</category><category>kafka</category><category>apache-camel</category><category>java</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/finovate-2017</guid>
+    <title>I did a thing: FinovateFall 2017</title>
+    <link>https://robertwtucker.com/blog/finovate-2017</link>
+    <description>Back in September, I had the opportunity to represent my employer on the main stage at FinovateFall 2017...</description>
+    <pubDate>Sat, 04 Nov 2017 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    <category>speaking</category><category>quadient</category><category>ai</category><category>fintech</category>
+  </item>
+
+  <item>
+    <guid>https://robertwtucker.com/blog/first-post</guid>
+    <title>Better Late Than Never...</title>
+    <link>https://robertwtucker.com/blog/first-post</link>
+    <description>You gotta start somewhere...</description>
+    <pubDate>Sat, 31 Dec 2016 00:00:00 GMT</pubDate>
+    <author>undefined (Robert Tucker)</author>
+    
+  </item>
+
+    </channel>
+  </rss>
