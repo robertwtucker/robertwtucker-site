@@ -21,4 +21,4 @@ Made available under the [MIT License](LICENSE.md).
 
 ## Contact
 
-Have a question or comment? Feel free to [open an issue](https://github.com/robertwtucker/ama/issues/new) or [ask me on Twitter](https://twitter.com/robertwtucker).
+Have a question or comment? Feel free to [open an issue](https://github.com/robertwtucker/ama/issues/new) or [ask me on X](https://x.com/robertwtucker).

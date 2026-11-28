@@ -23,7 +23,7 @@ A personal blog/portfolio built with **Astro 7** (static output) and **Tailwind 
 ### Content
 
 - Posts: `src/content/blog/*.mdx`, a content collection defined in `src/content.config.ts` (Zod from `astro/zod`). Frontmatter: `title`, `date`, `tags`, `draft`, `summary`, `images`, `lastmod` (also allowed: `layout`, `canonicalUrl`).
-- About page: `src/content/about.md`, imported directly by `src/pages/about.astro` (not a collection). Its frontmatter holds only `avatar`, `occupation`, `company`.
+- About page: `src/content/about.md`, imported directly by `src/pages/about.astro` (not a collection). Its frontmatter holds only `title` (page heading; also satisfies markdownlint MD041), `avatar`, `occupation`, `company`.
 - Helpers in `src/lib/posts.ts`: `getAllPosts` (drafts included, for post pages), `getPublishedPosts` (drafts hidden in production; for lists, tags, feeds, sitemap), `getTagCounts`, `postsWithTag`, `postUrl`, `readingTime`, pagination.
 - Dates format in UTC (`src/lib/format.ts`) so local and Vercel builds agree.
 - Markdown runs through the **unified** processor (not Astro 7's default Sätteri): `rehypeHeadingIds` then `rehype-autolink-headings`, smart punctuation off, Shiki `night-owl`. These are parity overrides tracked in #317–#319.

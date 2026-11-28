@@ -1,4 +1,5 @@
 ---
+title: About
 avatar: /static/images/avatar.jpg
 occupation: Principal Solution Architect
 company: Quadient

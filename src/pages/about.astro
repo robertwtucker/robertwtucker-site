@@ -4,8 +4,9 @@ import AboutLayout from '@/layouts/AboutLayout.astro'
 import { Content, frontmatter } from '../content/about.md'
 ---
 
-<BaseLayout title="About">
+<BaseLayout title={frontmatter.title}>
   <AboutLayout
+    title={frontmatter.title}
     avatar={frontmatter.avatar}
     occupation={frontmatter.occupation}
     company={frontmatter.company}
