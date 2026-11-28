@@ -411,7 +411,7 @@ Port these in order. Each one should match its baseline screenshot.
    - A `headers` block for `source: "/(.*)"` carrying the same security headers as `next.config.js`.
    - Tighten the CSP now that it's static:
      - Drop `'unsafe-eval'` unless something breaks.
-     - Add the Pagefind needs (`'wasm-unsafe-eval'` for its WASM).
+     - Add the Pagefind needs (`'wasm-unsafe-eval'` for its WASM). Its Component UI also runs a same-origin Web Worker (`/pagefind/pagefind-worker.js`), covered by `script-src 'self'` unless a stricter `worker-src` is added. Fonts are now self-hosted under `/_astro/fonts/` (`font-src 'self'` already covers them).
      - Keep `giscus.app` and `cloud.umami.is`, and add `nom.telemetrydeck.com` to `connect-src` if `connect-src` is narrowed from `*`.
    - Alternative: Astro 6's built-in CSP API (`security.csp`) hashes inline scripts and is portable to S3/CloudFront later. HSTS, X-Frame-Options, and the other headers still need `vercel.json` or the CDN.
 2. Framework and build settings go in `vercel.json` on the branch (`"framework": "astro"`, `"buildCommand": "pnpm build"`, `"outputDirectory": "dist"`), **not** the dashboard: the dashboard preset is project-wide, so changing it before merge would break `master`'s Next builds.

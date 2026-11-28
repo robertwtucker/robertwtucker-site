@@ -3,6 +3,7 @@ import BaseHead, { type Props as HeadProps } from '@/components/BaseHead.astro'
 import SectionContainer from '@/components/SectionContainer.astro'
 import Header from '@/components/Header.astro'
 import Footer from '@/components/Footer.astro'
+import Search from '@/components/Search.astro'
 import { site } from '@/config/site'
 
 type Props = HeadProps
@@ -21,5 +22,6 @@ type Props = HeadProps
       </main>
       <Footer />
     </SectionContainer>
+    <Search />
   </body>
 </html>
