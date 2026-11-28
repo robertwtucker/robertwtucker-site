@@ -35,7 +35,7 @@ const talksData: Talk[] = [
     title: 'FinovateFall 2017 — main-stage demo',
     venue: 'FinovateFall, New York City',
     year: '2017',
-    href: '/blog/finovate-2017',
+    href: '/blog/finovate-2017/',
     description:
       'Seven-minute live demo on the Finovate main stage representing Quadient. The format is unforgiving — when the bell rings, the mic cuts.',
   },

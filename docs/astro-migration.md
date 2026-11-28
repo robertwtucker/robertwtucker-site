@@ -42,6 +42,14 @@ This plan is the handoff document for a Claude Code session. Work through the ph
 | Astro version | Latest stable 6.x. If 7.0 is stable when you start, use it and read its upgrade notes. | — |
 | Unused MDX plugins | Drop KaTeX/`remark-math`, `rehype-citation`, `remark-github-blockquote-alert`, and pliny `remarkCodeTitles`. No post uses them (verified). | Keep any you plan to use soon. |
 
+### Astro defaults overridden for parity (revisit after Phase 9)
+
+Astro 7 (not 6) is in use. Where its defaults would change the site's output, the migration overrides them for parity. Each override is a GitHub issue to revisit after the post-migration comparison. **Any new override gets an issue and a line here.**
+
+- #317: unified pipeline instead of Sätteri (keeps `rehype-autolink-headings` markup)
+- #318: smart punctuation off (old pipeline didn't curl quotes or convert dashes)
+- #319: single Shiki `night-owl` theme instead of dual light/dark (code blocks are dark in both modes today)
+
 ---
 
 ## 1. Inventory of the current site
@@ -83,6 +91,7 @@ Tag slugs come from `github-slugger`'s `slug(tag)`. Keep using it so `/tags/<slu
 - **Drafts:**
   - In production, drafts are excluded from lists, tag counts, feeds, and the sitemap. Their pages are still built and reachable by direct link.
   - In dev, drafts are shown everywhere with `DraftPill`.
+- **Dates:** production (built on Vercel in UTC) shows frontmatter dates correctly, e.g. `finovate-2017` = November 4, 2017. Pliny's `formatDate` used the build machine's time zone, so the Phase 0 screenshots (built locally in US Central) show every date **one day early**. `src/lib/format.ts` formats in UTC to match production. Expect that one-day difference against the baseline screenshots in Phase 9; it is not a regression.
 - **Prev/next on a post:** based on the sorted list of *published* posts.
 - **Blog index pagination quirk:**
   - Page 1 (`/blog/`) shows the featured post plus 7 others. `/blog/page/2/` starts at index 8.

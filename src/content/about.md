@@ -1,12 +1,7 @@
 ---
-name: Robert Tucker
 avatar: /static/images/avatar.jpg
 occupation: Principal Solution Architect
 company: Quadient
-twitter: https://twitter.com/robertwtucker
-bluesky: https://bsky.app/profile/robertwtucker.com
-linkedin: https://www.linkedin.com/in/robert-w-tucker
-github: https://github.com/robertwtucker
 ---
 
 #
