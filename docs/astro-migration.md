@@ -413,10 +413,12 @@ Port these in order. Each one should match its baseline screenshot.
      - Drop `'unsafe-eval'` unless something breaks.
      - Add the Pagefind needs (`'wasm-unsafe-eval'` for its WASM). Its Component UI also runs a same-origin Web Worker (`/pagefind/pagefind-worker.js`), covered by `script-src 'self'` unless a stricter `worker-src` is added. Fonts are now self-hosted under `/_astro/fonts/` (`font-src 'self'` already covers them).
      - Keep `giscus.app` and `cloud.umami.is`, and add `nom.telemetrydeck.com` to `connect-src` if `connect-src` is narrowed from `*`.
+     - Also allow `giscus.app` in `style-src`: Giscus's `client.js` injects `https://giscus.app/default.css` into the page (the old `@giscus/react` web component didn't).
    - Alternative: Astro 6's built-in CSP API (`security.csp`) hashes inline scripts and is portable to S3/CloudFront later. HSTS, X-Frame-Options, and the other headers still need `vercel.json` or the CDN.
 2. Framework and build settings go in `vercel.json` on the branch (`"framework": "astro"`, `"buildCommand": "pnpm build"`, `"outputDirectory": "dist"`), **not** the dashboard: the dashboard preset is project-wide, so changing it before merge would break `master`'s Next builds.
 3. In the Vercel dashboard (manual; Robert does this):
-   - Add the `PUBLIC_*` env vars alongside the old ones (Phase 2.4).
+   - Add the `PUBLIC_*` env vars alongside the old ones (Phase 2.4). Scope `PUBLIC_UMAMI_ID` to Production only (Umami has no test mode); TelemetryDeck and Giscus to all environments.
+   - Astro 7.4 needs Node ≥ 22.23.4 (CI uses 24). If the preview build fails on the Node version, set the project's Node.js version to 24.x.
    - Confirm the preview deployment of the branch works before merging.
 
 **Checkpoint:** the Vercel preview deploy serves every baseline route with a 200, the headers are present (check with `curl -I`), and nothing reports CSP violations in the console.
@@ -459,7 +461,7 @@ Port these in order. Each one should match its baseline screenshot.
 
 ### Phase 10: Cutover
 
-1. Merge `astro-migration` → `master` after the Vercel preview passes Phase 9.
+1. Bump `package.json` to **0.4.0** as the branch's last commit (`build: bump to v0.4.0`), open the PR with that title, and merge `astro-migration` → `master` after the Vercel preview passes Phase 9.
 2. Watch the production deploy. Spot-check the top pages, `/feed.xml`, and `/sitemap.xml`, and check that Umami and TelemetryDeck receive hits.
 3. Resubmit the sitemap in Google Search Console (optional).
 4. After production is confirmed, delete the old `NEXT_UMAMI_ID` and `NEXT_PUBLIC_*` env vars in Vercel, and optionally switch the dashboard framework preset to Astro to match `vercel.json`. Keep `ENABLE_EXPERIMENTAL_COREPACK` and `COREPACK_ENABLE_STRICT` (they pin pnpm via `packageManager`).
