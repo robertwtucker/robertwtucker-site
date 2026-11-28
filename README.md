@@ -8,7 +8,7 @@ This is the source repository for Robert Tucker's personal website at [https://r
 
 - Coded with [LazyVim](https://www.lazyvim.org/) and occasionally
   [Visual Studio Code](https://code.visualstudio.com) on a Mac.
-- Built using [Next.js](https://nextjs.org).
+- Built using [Astro](https://astro.build).
 - Hosted on [Vercel](https://vercel.com/home).
 
 ## Development

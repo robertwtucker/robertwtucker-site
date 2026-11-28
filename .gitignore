@@ -15,12 +15,8 @@
 # typescript
 *.tsbuildinfo
 
-# next.js
-/.next/
-/out/
-public/sitemap.xml
+# vercel
 .vercel
-next-env.d.ts
 
 # production
 /build
@@ -28,17 +24,9 @@ next-env.d.ts
 
 # astro
 /.astro/
-*.xml
-!/docs/migration/*.xml
 
 # Astro migration baseline screenshots (large; regenerate with docs/migration/capture.mjs)
 /docs/migration/baseline/
-
-# rss feed
-/public/feed.xml
-
-# search
-/public/search.json
 
 # misc
 .DS_Store
@@ -54,9 +42,6 @@ yarn-error.log*
 .env.development.local
 .env.test.local
 .env.production.local
-
-# Contentlayer
-.contentlayer
 
 # Claude Code
 .claude/settings.local.json

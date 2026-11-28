@@ -1,70 +1,30 @@
-import typescriptEslint from '@typescript-eslint/eslint-plugin'
-import globals from 'globals'
-import tsParser from '@typescript-eslint/parser'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import js from '@eslint/js'
-import { FlatCompat } from '@eslint/eslintrc'
-import nextConfig from 'eslint-config-next'
-import nextCoreWebVitals from 'eslint-config-next/core-web-vitals'
+import tseslint from 'typescript-eslint'
+import astro from 'eslint-plugin-astro'
+import prettierRecommended from 'eslint-plugin-prettier/recommended'
+import globals from 'globals'
+import { defineConfig } from 'eslint/config'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-})
-
-export default [
-  {
-    ignores: ['next-env.d.ts', 'next.config.js'],
-  },
+export default defineConfig(
+  { ignores: ['dist/', '.astro/', 'node_modules/'] },
   js.configs.recommended,
-  ...compat.extends(
-    'plugin:@typescript-eslint/eslint-recommended',
-    'plugin:@typescript-eslint/recommended',
-    'plugin:prettier/recommended'
-  ),
-  ...nextCoreWebVitals,
+  tseslint.configs.recommended,
+  astro.configs.recommended,
+  prettierRecommended,
   {
-    plugins: {
-      '@typescript-eslint': typescriptEslint,
-    },
-
+    // eslint-plugin-astro lints each <script> as a virtual file; Prettier can't format those
+    // fragments, and the .astro file as a whole is already checked by prettier/prettier.
+    files: ['**/*.astro/*.js', '**/*.astro/*.ts'],
+    rules: { 'prettier/prettier': 'off' },
+  },
+  {
     languageOptions: {
-      globals: {
-        ...globals.browser,
-        ...globals.amd,
-        ...globals.node,
-      },
-
-      parser: tsParser,
-      ecmaVersion: 5,
-      sourceType: 'commonjs',
-
-      parserOptions: {
-        project: true,
-        tsconfigRootDir: __dirname,
-      },
+      globals: { ...globals.browser, ...globals.node },
     },
-
     rules: {
-      'prettier/prettier': 'error',
-      'react/react-in-jsx-scope': 'off',
-
-      'jsx-a11y/anchor-is-valid': [
-        'error',
-        {
-          components: ['Link'],
-          specialLink: ['hrefLeft', 'hrefRight'],
-          aspects: ['invalidHref', 'preferButton'],
-        },
-      ],
-      'react/prop-types': 'off',
+      // Carried over from the Next-era config.
       '@typescript-eslint/no-unused-vars': 'off',
-      'react/no-unescaped-entities': 'off',
-      '@typescript-eslint/explicit-module-boundary-types': 'off',
-      '@typescript-eslint/no-var-requires': 'off',
       '@typescript-eslint/ban-ts-comment': 'off',
     },
-  },
-]
+  }
+)
