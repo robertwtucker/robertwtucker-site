@@ -1,0 +1,26 @@
+---
+// Phase 1 shell: fonts + global styles only. Phase 3 adds BaseHead, Header, Footer.
+import { Font } from 'astro:assets'
+import '@/styles/global.css'
+
+interface Props {
+  title?: string
+}
+
+const { title = 'Eclectic Developer' } = Astro.props
+---
+
+<!doctype html>
+<html lang="en-us" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <Font cssVariable="--font-space-grotesk" preload />
+  </head>
+  <body
+    class="bg-white pl-[calc(100vw-100%)] text-black antialiased dark:bg-gray-950 dark:text-white"
+  >
+    <slot />
+  </body>
+</html>

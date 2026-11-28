@@ -24,6 +24,10 @@ next-env.d.ts
 
 # production
 /build
+/dist/
+
+# astro
+/.astro/
 *.xml
 !/docs/migration/*.xml
 

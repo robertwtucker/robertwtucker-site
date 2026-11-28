@@ -1,9 +1,5 @@
 @import 'tailwindcss';
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
-@source '../node_modules/pliny';
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Core theme configuration */
