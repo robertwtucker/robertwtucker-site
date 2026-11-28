@@ -1,0 +1,30 @@
+---
+import Link from './Link.astro'
+import SocialIcon from './SocialIcon.astro'
+import { site } from '@/config/site'
+---
+
+<footer>
+  <div class="mt-16 flex flex-col items-center">
+    <div class="mb-3 flex space-x-4">
+      <SocialIcon kind="github" href={site.github} size={6} />
+      <SocialIcon kind="linkedin" href={site.linkedin} size={6} />
+      <SocialIcon kind="bluesky" href={site.bluesky} size={6} />
+      <SocialIcon kind="x" href={site.x} size={6} />
+    </div>
+    <div class="mb-2 flex space-x-2 text-sm text-gray-500 dark:text-gray-400">
+      <div>{site.author}</div>
+      <div>{' • '}</div>
+      <div>{`© ${new Date().getFullYear()}`}</div>
+      <div>{' • '}</div>
+      <Link href="/">{site.title}</Link>
+      <div>{' • '}</div>
+      <Link href="/tags/">Browse all topics</Link>
+    </div>
+    <div class="mb-8 text-sm text-gray-500 dark:text-gray-400">
+      <Link href="https://github.com/timlrx/tailwind-nextjs-starter-blog">
+        Tailwind Nextjs Theme
+      </Link>
+    </div>
+  </div>
+</footer>

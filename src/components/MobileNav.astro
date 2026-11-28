@@ -1,0 +1,121 @@
+---
+// Full-screen mobile menu: native modal <dialog> (Esc, focus trap, top layer) styled like the
+// old shadcn sheet, including its 200ms fade + 2.5rem slide-in from the right.
+import Link from './Link.astro'
+import headerNavLinks from '@/config/nav'
+---
+
+<!--
+  One wrapper so this stays the header row's single last child: `space-x-*` spaces every child
+  but the last, and the header's `sm:-mr-6` assumes that. (The old sheet portaled its panel.)
+-->
+<div class="flex sm:hidden">
+  <button
+    type="button"
+    id="mobile-nav-open"
+    aria-label="Toggle Menu"
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls="mobile-nav"
+    class="hover:text-primary-500 dark:hover:text-primary-400"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      class="h-8 w-8 text-gray-900 dark:text-gray-100"
+    >
+      <path
+        fill-rule="evenodd"
+        d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+        clip-rule="evenodd"
+      ></path>
+    </svg>
+  </button>
+
+  <dialog
+    id="mobile-nav"
+    aria-label="Menu"
+    class="text-popover-foreground backdrop:bg-black/10 backdrop:backdrop-blur-xs inset-y-0 right-0 left-auto m-0 h-full max-h-none w-full max-w-full gap-4 border-0 border-l bg-white/95 bg-clip-padding p-0 text-sm shadow-lg open:flex open:flex-col dark:bg-gray-950/98"
+  >
+    <nav class="mt-8 flex flex-1 flex-col items-start overflow-y-auto pt-2 pl-12 text-left">
+      {headerNavLinks.map((link) => (
+        <Link
+          href={link.href}
+          data-close
+          class="hover:text-primary-500 dark:hover:text-primary-400 mb-4 py-2 pr-4 text-2xl font-bold tracking-widest text-gray-900 outline outline-0 dark:text-gray-100"
+        >
+          {link.title}
+        </Link>
+      ))}
+    </nav>
+    <button
+      type="button"
+      aria-label="Toggle Menu"
+      data-close
+      class="hover:text-primary-500 dark:hover:text-primary-400 fixed top-7 right-4 z-80 h-16 w-16 p-4 text-gray-900 dark:text-gray-100"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+        <path
+          fill-rule="evenodd"
+          d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+          clip-rule="evenodd"
+        ></path>
+      </svg>
+    </button>
+  </dialog>
+  <script>
+    const opener = document.getElementById('mobile-nav-open') as HTMLButtonElement
+    const dialog = document.getElementById('mobile-nav') as HTMLDialogElement
+
+    opener.addEventListener('click', () => {
+      dialog.showModal()
+      opener.setAttribute('aria-expanded', 'true')
+    })
+    dialog.addEventListener('close', () => opener.setAttribute('aria-expanded', 'false'))
+    for (const el of dialog.querySelectorAll('[data-close]')) {
+      el.addEventListener('click', () => dialog.close())
+    }
+  </script>
+</div>
+
+<style>
+  #mobile-nav {
+    opacity: 0;
+    transform: translateX(2.5rem);
+    transition:
+      opacity 200ms ease-in-out,
+      transform 200ms ease-in-out,
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+  #mobile-nav[open] {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    #mobile-nav[open] {
+      opacity: 0;
+      transform: translateX(2.5rem);
+    }
+  }
+  #mobile-nav::backdrop {
+    opacity: 0;
+    transition:
+      opacity 150ms,
+      overlay 150ms allow-discrete,
+      display 150ms allow-discrete;
+  }
+  #mobile-nav[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    #mobile-nav[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  /* Scroll lock while open, as the old sheet did. */
+  :global(body:has(#mobile-nav[open])) {
+    overflow: hidden;
+  }
+</style>
