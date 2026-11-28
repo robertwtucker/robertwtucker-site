@@ -459,6 +459,14 @@ Port these in order. Each one should match its baseline screenshot.
    - With `pnpm dev` running, edit a post's body, then its `tags`, then add a new post.
    - All three should appear live, including updated tag counts on `/tags/`, without a restart.
 
+**Results (2026-11-28):**
+- Routes: all 96 baseline routes build and return 200 on the Vercel preview (95 + the 404 page, which returns 404); every response carries the security headers and CSP.
+- Visual: all 52 baseline screenshots re-taken (`docs/migration/after/`, side-by-side in `docs/migration/compare.html`; both gitignored). Differences are explained: avatar/photo resampling (no image optimization), code token colors (#319), `kafka2scaler` one code block 24px shorter (Prism blank line), About's empty heading removed, footer credit removed.
+- Links: internal links, anchors, images, feeds all OK. Pre-existing content link rot filed as #320.
+- SEO: canonical, OG and Twitter tags as before; Google Rich Results Test: 1 valid Article item. Feeds valid (W3C).
+- Lighthouse (median of 3, old Next → Astro): home mobile perf 96 → 100, LCP 2.8 s → 1.4 s, JS 274 KB → 0, page weight 392 → 74 KB; `kafka2scaler` mobile perf 94 → 100, LCP 3.1 s → 1.5 s (after restoring lazy loading for Markdown images).
+- Dev loop: body edits, tag changes (including `/tags/` counts), and new posts all appear live in `pnpm dev`.
+
 ### Phase 10: Cutover
 
 1. Bump `package.json` to **0.4.0** as the branch's last commit (`build: bump to v0.4.0`), open the PR with that title, and merge `astro-migration` → `master` after the Vercel preview passes Phase 9.
