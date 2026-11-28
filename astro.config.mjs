@@ -5,7 +5,35 @@ import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark'
 import tailwindcss from '@tailwindcss/vite'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import { fromHtmlIsomorphic } from 'hast-util-from-html-isomorphic'
-import { existsSync } from 'node:fs'
+import { createReadStream, existsSync, statSync } from 'node:fs'
+import { extname, resolve, sep } from 'node:path'
+
+/**
+ * `astro dev` has no search index: Pagefind builds it into dist/pagefind/ after `astro build`.
+ * Serve the last-built one in dev so search works locally (results reflect that build).
+ * @type {Extract<NonNullable<import('astro').ViteUserConfig['plugins']>[number], { name: string }>}
+ */
+const servePagefindInDev = {
+  name: 'serve-pagefind-in-dev',
+  apply: 'serve',
+  configureServer(server) {
+    const root = resolve('dist/pagefind')
+    const types = /** @type {Record<string, string>} */ ({
+      '.js': 'text/javascript',
+      '.css': 'text/css',
+      '.json': 'application/json',
+      '.wasm': 'application/wasm',
+    })
+    server.middlewares.use('/pagefind', (req, res, next) => {
+      const rel = decodeURIComponent((req.url ?? '/').split('?')[0]).replace(/\/+$/, '')
+      const file = resolve(root, `.${rel}`)
+      if (!file.startsWith(root + sep) || !existsSync(file) || !statSync(file).isFile())
+        return next()
+      res.setHeader('Content-Type', types[extname(file)] ?? 'application/octet-stream')
+      createReadStream(file).pipe(res)
+    })
+  },
+}
 
 /**
  * Render paragraphs that contain a local image (a file under public/) as <div>, as pliny's
@@ -49,7 +77,7 @@ export default defineConfig({
   output: 'static',
   build: { format: 'directory' },
   integrations: [mdx()],
-  vite: { plugins: [tailwindcss()] },
+  vite: { plugins: [tailwindcss(), servePagefindInDev] },
   fonts: [
     {
       provider: fontProviders.google(),

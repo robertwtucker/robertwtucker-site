@@ -2,7 +2,8 @@
 // Site search: Pagefind's Component UI modal. Its JS/CSS (generated into dist/pagefind/ by
 // `pagefind --site dist` after the build) load on first use, so pages ship no search code until
 // someone searches. Opened by the header's [data-search-trigger] button or Cmd/Ctrl+K.
-// In `pnpm dev` there's no index; use `pnpm build && pnpm preview` to try search.
+// `pnpm dev` serves the index from the last `pnpm build` (see astro.config.mjs), so search
+// results in dev reflect that build, not unsaved edits.
 ---
 
 <pagefind-modal reset-on-close></pagefind-modal>
@@ -36,7 +37,9 @@
       await load()
       modal.open()
     } catch {
-      console.info('Search index missing: run `pnpm build && pnpm preview` to use search.')
+      const message = 'Search index not found. Run `pnpm build` once; dev then serves that index.'
+      if (import.meta.env.DEV) alert(message)
+      else console.error(message)
     }
   }
 

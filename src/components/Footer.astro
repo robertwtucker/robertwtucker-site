@@ -12,7 +12,7 @@ import { site } from '@/config/site'
       <SocialIcon kind="bluesky" href={site.bluesky} size={6} />
       <SocialIcon kind="x" href={site.x} size={6} />
     </div>
-    <div class="mb-2 flex space-x-2 text-sm text-gray-500 dark:text-gray-400">
+    <div class="mb-8 flex space-x-2 text-sm text-gray-500 dark:text-gray-400">
       <div>{site.author}</div>
       <div>{' • '}</div>
       <div>{`© ${new Date().getFullYear()}`}</div>
@@ -20,11 +20,6 @@ import { site } from '@/config/site'
       <Link href="/">{site.title}</Link>
       <div>{' • '}</div>
       <Link href="/tags/">Browse all topics</Link>
-    </div>
-    <div class="mb-8 text-sm text-gray-500 dark:text-gray-400">
-      <Link href="https://github.com/timlrx/tailwind-nextjs-starter-blog">
-        Tailwind Nextjs Theme
-      </Link>
     </div>
   </div>
 </footer>
