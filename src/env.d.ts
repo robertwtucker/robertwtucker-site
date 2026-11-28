@@ -1,0 +1,13 @@
+interface ImportMetaEnv {
+  readonly PUBLIC_UMAMI_ID?: string
+  readonly PUBLIC_TELEMETRYDECK_APP_ID?: string
+  readonly PUBLIC_VERCEL_ENV?: 'production' | 'preview' | 'development'
+  readonly PUBLIC_GISCUS_REPO?: string
+  readonly PUBLIC_GISCUS_REPOSITORY_ID?: string
+  readonly PUBLIC_GISCUS_CATEGORY?: string
+  readonly PUBLIC_GISCUS_CATEGORY_ID?: string
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv
+}
