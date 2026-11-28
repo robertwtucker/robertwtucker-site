@@ -1,0 +1,21 @@
+---
+// Page 1: the featured post plus postsPerPage - 1 others. /blog/page/2/ starts at index 8.
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PostListLayout from '@/layouts/PostListLayout.astro'
+import { site } from '@/config/site'
+import { getPublishedPosts, totalPages } from '@/lib/posts'
+
+const posts = await getPublishedPosts()
+const [featured, ...rest] = posts
+---
+
+<BaseLayout title="Blog">
+  <PostListLayout
+    title="Blog"
+    featured={featured}
+    posts={rest.slice(0, site.postsPerPage - 1)}
+    basePath="blog"
+    currentPage={1}
+    totalPages={totalPages(posts.length, site.postsPerPage)}
+  />
+</BaseLayout>

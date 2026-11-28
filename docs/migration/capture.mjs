@@ -2,6 +2,7 @@
 // playwright-core is not a project dep: install it in a scratch dir and run from there:
 //   cd <scratch> && npm i playwright-core@1 && node <repo>/docs/migration/capture.mjs <outDir> [baseUrl] [onlyPageName]
 // Uses the system Chrome (channel: 'chrome'). Theme is forced via localStorage.theme + prefers-color-scheme.
+// Scrolls are 'instant': html has scroll-smooth, and a mid-animation capture shifts the sticky header.
 import { createRequire } from 'node:module'
 import { mkdirSync } from 'node:fs'
 const require = createRequire(process.cwd() + '/')
@@ -47,16 +48,16 @@ for (const theme of ['light', 'dark']) {
       // Scroll through so loading="lazy" iframes/images load, then return to top
       await page.evaluate(async () => {
         for (let y = 0; y < document.body.scrollHeight; y += 400) {
-          window.scrollTo(0, y)
+          window.scrollTo({ top: y, behavior: 'instant' })
           await new Promise((r) => setTimeout(r, 50))
         }
-        window.scrollTo(0, 0)
+        window.scrollTo({ top: 0, behavior: 'instant' })
       })
       for (const frame of await page.locator('iframe').all()) {
         await frame.scrollIntoViewIfNeeded()
         await page.waitForTimeout(3000)
       }
-      await page.evaluate(() => window.scrollTo(0, 0))
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
       await page.waitForLoadState('networkidle')
       await page.waitForTimeout(500)
       const file = `${outDir}/${name}--${theme}--${vpName}.png`

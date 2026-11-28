@@ -1,0 +1,15 @@
+---
+interface Props {
+  variant?: 'text' | 'banner'
+}
+
+const { variant = 'text' } = Astro.props
+---
+
+{variant === 'banner' ? (
+  <span class="rounded border border-amber-300 px-2 py-0.5 text-amber-200">Draft</span>
+) : (
+  <span class="rounded border border-amber-500 px-2 py-0.5 text-amber-700 dark:border-amber-400 dark:text-amber-300">
+    Draft
+  </span>
+)}

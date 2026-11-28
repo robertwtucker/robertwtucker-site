@@ -1,0 +1,29 @@
+---
+// /blog/page/1/ also exists (no featured slot), as on the old site.
+import type { GetStaticPaths } from 'astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PostListLayout from '@/layouts/PostListLayout.astro'
+import { site } from '@/config/site'
+import { getPublishedPosts, pageSlice, totalPages } from '@/lib/posts'
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts()
+  const pages = totalPages(posts.length, site.postsPerPage)
+  return Array.from({ length: pages }, (_, i) => ({
+    params: { page: String(i + 1) },
+    props: { posts, page: i + 1, pages },
+  }))
+}) satisfies GetStaticPaths
+
+const { posts, page, pages } = Astro.props
+---
+
+<BaseLayout>
+  <PostListLayout
+    title="Blog"
+    posts={pageSlice(posts, page, site.postsPerPage)}
+    basePath="blog"
+    currentPage={page}
+    totalPages={pages}
+  />
+</BaseLayout>

@@ -38,6 +38,10 @@ export function getTagCounts(posts: Post[]): Record<string, number> {
   return counts
 }
 
+/** Posts carrying a tag, matched by slug (as in /tags/<slug>/). Keeps the input order. */
+export const postsWithTag = (posts: Post[], tagSlug: string) =>
+  posts.filter((post) => post.data.tags.some((tag) => slug(tag) === tagSlug))
+
 /** 1-based page slice. */
 export const pageSlice = <T>(items: T[], page: number, perPage: number) =>
   items.slice((page - 1) * perPage, page * perPage)

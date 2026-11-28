@@ -14,6 +14,8 @@ export interface Props {
   modifiedTime?: Date
   /** Extra RSS alternate, e.g. a tag feed. */
   feedUrl?: string
+  /** Keep the page out of search indexes (404). Also omits the canonical link. */
+  noindex?: boolean
 }
 
 const {
@@ -24,6 +26,7 @@ const {
   publishedTime,
   modifiedTime,
   feedUrl,
+  noindex = false,
 } = Astro.props
 
 const fullTitle = title ? `${title} | ${site.title}` : site.title
@@ -69,12 +72,18 @@ const { umamiWebsiteId, umamiScriptSrc, telemetryDeckAppId, telemetryDeckTestMod
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<meta name="robots" content="index, follow" />
-<meta
-  name="googlebot"
-  content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
-/>
-<link rel="canonical" href={canonical} />
+{noindex ? (
+  <meta name="robots" content="noindex" />
+) : (
+  <>
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="googlebot"
+      content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+    />
+    <link rel="canonical" href={canonical} />
+  </>
+)}
 
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />

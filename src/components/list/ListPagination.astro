@@ -1,0 +1,41 @@
+---
+import Link from '@/components/Link.astro'
+
+interface Props {
+  /** "blog" or "tags/<tag>": page 1 is /<basePath>/, page n is /<basePath>/page/<n>/. */
+  basePath: string
+  currentPage: number
+  totalPages: number
+}
+
+const { basePath, currentPage, totalPages } = Astro.props
+const hasPrev = currentPage > 1
+const hasNext = currentPage < totalPages
+const pageUrl = (n: number) => (n === 1 ? `/${basePath}/` : `/${basePath}/page/${n}/`)
+---
+
+<div class="space-y-2 pt-6 pb-8 md:space-y-5">
+  <nav class="flex justify-between">
+    {hasPrev ? (
+      <Link href={pageUrl(currentPage - 1)} rel="prev">
+        Previous
+      </Link>
+    ) : (
+      <button class="cursor-auto disabled:opacity-50" disabled>
+        Previous
+      </button>
+    )}
+    <span>
+      {currentPage} of {totalPages}
+    </span>
+    {hasNext ? (
+      <Link href={pageUrl(currentPage + 1)} rel="next">
+        Next
+      </Link>
+    ) : (
+      <button class="cursor-auto disabled:opacity-50" disabled>
+        Next
+      </button>
+    )}
+  </nav>
+</div>

@@ -1,0 +1,33 @@
+---
+import type { GetStaticPaths } from 'astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PostListLayout from '@/layouts/PostListLayout.astro'
+import { site } from '@/config/site'
+import { getPublishedPosts, getTagCounts, postsWithTag, totalPages } from '@/lib/posts'
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts()
+  return Object.keys(getTagCounts(posts)).map((tag) => ({
+    params: { tag },
+    props: { posts: postsWithTag(posts, tag) },
+  }))
+}) satisfies GetStaticPaths
+
+const { tag } = Astro.params
+const { posts } = Astro.props
+const title = `Tagged: ${tag.split(' ').join('-').toUpperCase()}`
+---
+
+<BaseLayout
+  title={tag}
+  description={`${site.title} ${tag} tagged content`}
+  feedUrl={`/tags/${tag}/feed.xml`}
+>
+  <PostListLayout
+    title={title}
+    posts={posts.slice(0, site.postsPerPage)}
+    basePath={`tags/${tag}`}
+    currentPage={1}
+    totalPages={totalPages(posts.length, site.postsPerPage)}
+  />
+</BaseLayout>

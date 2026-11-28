@@ -91,7 +91,7 @@ Tag slugs come from `github-slugger`'s `slug(tag)`. Keep using it so `/tags/<slu
 - **Drafts:**
   - In production, drafts are excluded from lists, tag counts, feeds, and the sitemap. Their pages are still built and reachable by direct link.
   - In dev, drafts are shown everywhere with `DraftPill`.
-- **Dates:** production (built on Vercel in UTC) shows frontmatter dates correctly, e.g. `finovate-2017` = November 4, 2017. Pliny's `formatDate` used the build machine's time zone, so the Phase 0 screenshots (built locally in US Central) show every date **one day early**. `src/lib/format.ts` formats in UTC to match production. Expect that one-day difference against the baseline screenshots in Phase 9; it is not a regression.
+- **Dates:** production (built on Vercel in UTC) shows frontmatter dates correctly, e.g. `finovate-2017` = November 4, 2017. Pliny's `formatDate` used the build machine's time zone, so a local build in US Central shows every date one day early. `src/lib/format.ts` formats in UTC to match production. The baseline screenshots were re-taken in Phase 4 from a `TZ=UTC pnpm build` of `master` (`f3c08fb`), so their dates match production. To serve that baseline again: `git worktree add --detach <dir> master`, then `pnpm install && TZ=UTC pnpm build && pnpm exec next start` in it.
 - **Prev/next on a post:** based on the sorted list of *published* posts.
 - **Blog index pagination quirk:**
   - Page 1 (`/blog/`) shows the featured post plus 7 others. `/blog/page/2/` starts at index 8.

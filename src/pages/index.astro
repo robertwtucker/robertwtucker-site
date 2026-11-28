@@ -1,7 +1,91 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import Hero from '@/components/Hero.astro'
+import HomeFeatured from '@/components/HomeFeatured.astro'
+import Link from '@/components/Link.astro'
+import Tag from '@/components/Tag.astro'
+import { site } from '@/config/site'
+import { formatDate } from '@/lib/format'
+import { getPublishedPosts, postUrl } from '@/lib/posts'
+
+const MAX_DISPLAY = 5
+const HERO_TAGLINE =
+  'Twenty years building customer-communications integration. Writing in public about AI-native work for the technical middle.'
+
+const posts = await getPublishedPosts()
+const [featured] = posts
+const rest = posts.slice(1, MAX_DISPLAY)
 ---
 
 <BaseLayout>
-  <p class="py-12">Placeholder: the home page is ported in Phase 4.</p>
+  <div class="divide-y divide-gray-200 dark:divide-gray-700">
+    <Hero name={site.author} tagline={HERO_TAGLINE} />
+    {!featured ? (
+      <div class="text-muted-foreground py-12">No posts found.</div>
+    ) : (
+      <>
+        <HomeFeatured post={featured} />
+        {rest.length > 0 && (
+          <ul class="divide-y divide-gray-200 dark:divide-gray-700">
+            {rest.map((post) => {
+              const { date, title, summary, tags } = post.data
+              return (
+                <li class="py-12">
+                  <article>
+                    <div class="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
+                      <dl>
+                        <dt class="sr-only">Published on</dt>
+                        <dd class="text-base leading-6 font-medium text-gray-500 dark:text-gray-400">
+                          <time datetime={date.toISOString()}>{formatDate(date)}</time>
+                        </dd>
+                      </dl>
+                      <div class="space-y-5 xl:col-span-3">
+                        <div class="space-y-6">
+                          <div>
+                            <h2 class="text-2xl leading-8 font-bold tracking-tight">
+                              <Link href={postUrl(post)} class="text-gray-900 dark:text-gray-100">
+                                {title}
+                              </Link>
+                            </h2>
+                            <div class="flex flex-wrap">
+                              {tags.map((tag) => (
+                                <Tag text={tag} />
+                              ))}
+                            </div>
+                          </div>
+                          <div class="prose max-w-none text-gray-500 dark:text-gray-400">
+                            {summary}
+                          </div>
+                        </div>
+                        <div class="text-base leading-6 font-medium">
+                          <Link
+                            href={postUrl(post)}
+                            class="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+                            aria-label={`Read more: "${title}"`}
+                          >
+                            Read more &rarr;
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </>
+    )}
+  </div>
+  {posts.length > MAX_DISPLAY && (
+    <div class="flex justify-end text-base leading-6 font-medium">
+      <Link
+        href="/blog/"
+        class="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+        aria-label="All posts"
+      >
+        All Posts &rarr;
+      </Link>
+    </div>
+  )}
 </BaseLayout>

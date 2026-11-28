@@ -1,0 +1,39 @@
+---
+// The home page's "Latest" post. (The /blog/ page has its own design: list/FeaturedPost.)
+import Link from './Link.astro'
+import Tag from './Tag.astro'
+import { formatDate } from '@/lib/format'
+import { postUrl, type Post } from '@/lib/posts'
+
+interface Props {
+  post: Post
+}
+
+const { post } = Astro.props
+const { date, title, summary, tags } = post.data
+---
+
+<article class="space-y-4 py-8 md:space-y-6 md:py-12">
+  <div class="text-muted-foreground text-xs font-semibold tracking-widest uppercase">Latest</div>
+  <div class="space-y-3">
+    <dl>
+      <dt class="sr-only">Published on</dt>
+      <dd class="text-muted-foreground text-base leading-6 font-medium">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      </dd>
+    </dl>
+    <h2 class="text-2xl leading-8 font-bold tracking-tight md:text-3xl md:leading-9">
+      <Link href={postUrl(post)} class="text-foreground">
+        {title}
+      </Link>
+    </h2>
+    {tags.length > 0 && (
+      <div class="flex flex-wrap">
+        {tags.map((tag) => (
+          <Tag text={tag} />
+        ))}
+      </div>
+    )}
+    <p class="text-muted-foreground prose max-w-none">{summary}</p>
+  </div>
+</article>

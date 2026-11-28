@@ -1,0 +1,55 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Card from '@/components/Card.astro'
+import Link from '@/components/Link.astro'
+import projectsData from '@/data/projects'
+import talksData from '@/data/talks'
+---
+
+<BaseLayout title="Projects">
+  <div class="divide-y divide-gray-200 dark:divide-gray-700">
+    <div class="space-y-2 pt-6 pb-8 md:space-y-5">
+      <h1 class="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
+        Projects
+      </h1>
+      <p class="text-lg leading-7 text-gray-500 dark:text-gray-400">
+        Some of the things I've worked on
+      </p>
+    </div>
+    <div class="container py-12">
+      <div class="-m-4 flex flex-wrap">
+        {projectsData.map((d) => (
+          <Card title={d.title} description={d.description} imgSrc={d.imgSrc} href={d.href} />
+        ))}
+      </div>
+    </div>
+    <div class="py-12">
+      <h2 class="text-2xl leading-8 font-bold tracking-tight md:text-3xl">Talks & Events</h2>
+      <p class="mt-2 mb-8 text-base leading-7 text-gray-500 dark:text-gray-400">
+        A few public talks.{' '}
+        <Link
+          href="/speaking/"
+          class="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+        >
+          See the full archive →
+        </Link>
+      </p>
+      <ul class="divide-y divide-gray-200 dark:divide-gray-700">
+        {talksData.map((talk) => (
+          <li class="flex flex-wrap items-baseline gap-x-3 py-3">
+            <span class="text-sm font-medium text-gray-500 tabular-nums dark:text-gray-400">
+              {talk.year}
+            </span>
+            <Link
+              href={talk.href}
+              class="hover:text-primary-700 dark:hover:text-primary-300 text-base font-medium text-gray-900 dark:text-gray-100"
+            >
+              {talk.title}
+            </Link>
+            <span class="text-sm text-gray-500 dark:text-gray-400">— {talk.venue}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

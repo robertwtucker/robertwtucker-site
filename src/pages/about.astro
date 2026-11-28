@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import AboutLayout from '@/layouts/AboutLayout.astro'
+import { Content, frontmatter } from '../content/about.md'
+---
+
+<BaseLayout title="About">
+  <AboutLayout
+    avatar={frontmatter.avatar}
+    occupation={frontmatter.occupation}
+    company={frontmatter.company}
+  >
+    <Content />
+  </AboutLayout>
+</BaseLayout>
