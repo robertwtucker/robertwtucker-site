@@ -36,13 +36,20 @@ const servePagefindInDev = {
 }
 
 /**
- * Render paragraphs that contain a local image (a file under public/) as <div>, as pliny's
- * remarkImgToJsx did, so those images don't get the extra prose paragraph margins.
+ * Markdown images, as pliny's remarkImgToJsx + next/image rendered them: lazy-loaded, and a
+ * paragraph containing a local image (a file under public/) renders as <div>, so those images
+ * don't get the extra prose paragraph margins.
  * @type {import('@astrojs/markdown-remark').RemarkPlugin}
  */
-const remarkImageParagraphsAsDiv = () => (tree) => {
+const remarkImages = () => (tree) => {
   /** @param {any} node */
   const walk = (node) => {
+    if (node.type === 'image') {
+      node.data = {
+        ...node.data,
+        hProperties: { ...node.data?.hProperties, loading: 'lazy', decoding: 'async' },
+      }
+    }
     if (
       node.type === 'paragraph' &&
       node.children.some(
@@ -95,7 +102,7 @@ export default defineConfig({
     processor: unified({
       // GFM is on by default. Smart punctuation is not: the old pipeline didn't curl quotes.
       smartypants: false,
-      remarkPlugins: [remarkImageParagraphsAsDiv],
+      remarkPlugins: [remarkImages],
       rehypePlugins: [
         // Must run first: Astro adds heading IDs after user plugins otherwise,
         // leaving the autolinks without targets.
