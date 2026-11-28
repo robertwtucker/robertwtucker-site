@@ -1,0 +1,68 @@
+---
+// Giscus, loaded only when the reader clicks "Load Comments" (as before). Uses the same
+// config as pliny's Giscus wrapper and follows the site's light/dark theme.
+import { site } from '@/config/site'
+
+const g = site.giscus
+---
+
+<div data-comments>
+  <button type="button" data-load-comments>
+    Load Comments
+  </button>
+  <div
+    id="comments-container"
+    hidden
+    data-repo={g.repo}
+    data-repo-id={g.repositoryId}
+    data-category={g.category}
+    data-category-id={g.categoryId}
+    data-mapping={g.mapping}
+    data-reactions-enabled={g.reactions}
+    data-emit-metadata={g.metadata}
+    data-light-theme={g.theme}
+    data-dark-theme={g.darkTheme}
+    data-lang={g.lang}
+  ></div>
+  <script>
+    const container = document.getElementById('comments-container') as HTMLElement
+    const button = document.querySelector<HTMLButtonElement>('[data-load-comments]')!
+    const theme = () =>
+      document.documentElement.classList.contains('dark')
+        ? container.dataset.darkTheme!
+        : container.dataset.lightTheme!
+
+    button.addEventListener('click', () => {
+      const d = container.dataset
+      const script = document.createElement('script')
+      script.src = 'https://giscus.app/client.js'
+      script.async = true
+      script.crossOrigin = 'anonymous'
+      Object.assign(script.dataset, {
+        repo: d.repo,
+        repoId: d.repoId,
+        category: d.category,
+        categoryId: d.categoryId,
+        mapping: d.mapping,
+        reactionsEnabled: d.reactionsEnabled,
+        emitMetadata: d.emitMetadata,
+        inputPosition: 'bottom',
+        theme: theme(),
+        lang: d.lang,
+        loading: 'lazy',
+      })
+      container.hidden = false
+      container.append(script)
+      button.remove()
+
+      // Keep the iframe's theme in sync when the reader switches light/dark.
+      new MutationObserver(() => {
+        const frame = container.querySelector<HTMLIFrameElement>('iframe.giscus-frame')
+        frame?.contentWindow?.postMessage(
+          { giscus: { setConfig: { theme: theme() } } },
+          'https://giscus.app'
+        )
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+    })
+  </script>
+</div>

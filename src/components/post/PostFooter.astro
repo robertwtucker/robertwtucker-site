@@ -1,0 +1,31 @@
+---
+import Comments from '@/components/Comments.astro'
+import ShareButtons from './ShareButtons.astro'
+import PrevNextLinks from './PrevNextLinks.astro'
+
+type PostLink = { url: string; title: string }
+
+interface Props {
+  url: string
+  title: string
+  prev?: PostLink
+  next?: PostLink
+}
+
+const { url, title, prev, next } = Astro.props
+---
+
+<footer class="mt-12 space-y-10">
+  <hr class="border-gray-200 dark:border-gray-700" />
+  <ShareButtons url={url} title={title} />
+  <hr class="border-gray-200 dark:border-gray-700" />
+  <div id="comment">
+    <Comments />
+  </div>
+  {(prev || next) && (
+    <>
+      <hr class="border-gray-200 dark:border-gray-700" />
+      <PrevNextLinks prev={prev} next={next} />
+    </>
+  )}
+</footer>

@@ -1,0 +1,41 @@
+---
+import SectionContainer from '@/components/SectionContainer.astro'
+import ScrollTopAndComment from '@/components/ScrollTopAndComment.astro'
+import PostHeader from '@/components/post/PostHeader.astro'
+import PostFooter from '@/components/post/PostFooter.astro'
+import { site } from '@/config/site'
+import { readingTime, type Post } from '@/lib/posts'
+
+type PostLink = { url: string; title: string }
+
+interface Props {
+  post: Post
+  url: string
+  prev?: PostLink
+  next?: PostLink
+}
+
+const { post, url, prev, next } = Astro.props
+const { title, date, tags, draft, images } = post.data
+const bannerImage = Array.isArray(images) ? images[0] : images
+// The nested SectionContainer is intentional: the old PostLayout had it too (extra padding).
+---
+
+<SectionContainer>
+  <ScrollTopAndComment />
+  <article>
+    <PostHeader
+      title={title}
+      date={date}
+      tags={tags}
+      readingTime={readingTime(post)}
+      authorName={site.author}
+      image={bannerImage}
+      draft={draft}
+    />
+    <div class="prose dark:prose-invert max-w-none pt-2 pb-8">
+      <slot />
+    </div>
+    <PostFooter url={url} title={title} prev={prev} next={next} />
+  </article>
+</SectionContainer>

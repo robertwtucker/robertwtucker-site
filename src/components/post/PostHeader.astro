@@ -1,0 +1,76 @@
+---
+import { slug } from 'github-slugger'
+import Tag from '@/components/Tag.astro'
+import DraftPill from './DraftPill.astro'
+import { formatDate } from '@/lib/format'
+
+interface Props {
+  title: string
+  date: Date
+  tags: string[]
+  readingTime: string
+  authorName: string
+  image?: string
+  draft?: boolean
+}
+
+const { title, date, tags, readingTime, authorName, image, draft } = Astro.props
+---
+
+{image ? (
+  <header class="relative -mx-4 mb-8 overflow-hidden sm:-mx-6 md:-mx-8 xl:-mx-0 xl:rounded-lg">
+    <div class="relative aspect-[16/9] w-full sm:aspect-[2/1]">
+      <img
+        src={image}
+        alt={title}
+        fetchpriority="high"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/30 to-black/75" />
+      <div class="absolute inset-x-0 bottom-0 space-y-4 p-6 text-white sm:p-8 md:p-10">
+        <div class="flex flex-wrap items-center gap-x-2 text-xs font-medium tracking-wide text-white/85 uppercase">
+          {draft && <DraftPill variant="banner" />}
+          <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">{title}</h1>
+        <hr class="border-white/30" />
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-white/85">
+          <div class="flex flex-wrap gap-x-3 gap-y-1">
+            {tags.map((tag) => (
+              <a
+                href={`/tags/${slug(tag)}/`}
+                class="text-sm font-medium text-white/90 uppercase hover:text-white hover:underline hover:underline-offset-[6px]"
+              >
+                {tag.split(' ').join('-')}
+              </a>
+            ))}
+          </div>
+          <div>
+            {readingTime} · {authorName}
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+) : (
+  <header class="space-y-5 pt-6 pb-8 md:pt-10 md:pb-10">
+    <div class="flex flex-wrap items-center gap-x-2 text-xs font-medium tracking-wide text-gray-500 uppercase dark:text-gray-400">
+      {draft && <DraftPill variant="text" />}
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+    </div>
+    <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl md:text-5xl dark:text-gray-100">
+      {title}
+    </h1>
+    <hr class="border-gray-200 dark:border-gray-700" />
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-gray-500 dark:text-gray-400">
+      <div class="flex flex-wrap gap-x-1">
+        {tags.map((tag) => (
+          <Tag text={tag} />
+        ))}
+      </div>
+      <div>
+        {readingTime} · {authorName}
+      </div>
+    </div>
+  </header>
+)}

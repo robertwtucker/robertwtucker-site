@@ -6,6 +6,8 @@ import '@/styles/global.css'
 export interface Props {
   /** Page title; rendered as "<title> | Eclectic Developer". Omit for the site title alone. */
   title?: string
+  /** og:title / twitter:title. Defaults to the full "<title> | Eclectic Developer" (posts pass the bare title). */
+  socialTitle?: string
   description?: string
   /** Social image path or absolute URL. Defaults to the site banner. */
   image?: string
@@ -20,6 +22,7 @@ export interface Props {
 
 const {
   title,
+  socialTitle,
   description = site.description,
   image = site.socialBanner,
   type = 'website',
@@ -30,6 +33,7 @@ const {
 } = Astro.props
 
 const fullTitle = title ? `${title} | ${site.title}` : site.title
+const ogTitle = socialTitle ?? fullTitle
 const canonical = new URL(Astro.url.pathname, Astro.site)
 const imageUrl = image.includes('http') ? image : new URL(image, site.siteUrl).href
 const isProd = import.meta.env.PROD
@@ -85,7 +89,7 @@ const { umamiWebsiteId, umamiScriptSrc, telemetryDeckAppId, telemetryDeckTestMod
   </>
 )}
 
-<meta property="og:title" content={fullTitle} />
+<meta property="og:title" content={ogTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:site_name" content={site.title} />
@@ -96,7 +100,7 @@ const { umamiWebsiteId, umamiScriptSrc, telemetryDeckAppId, telemetryDeckTestMod
 {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
 {type === 'article' && <meta property="article:author" content={site.author} />}
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:title" content={ogTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />
 

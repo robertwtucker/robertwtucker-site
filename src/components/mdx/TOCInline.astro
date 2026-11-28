@@ -1,0 +1,54 @@
+---
+// Port of pliny/ui/TOCInline. Posts use: <TOCInline toc={props.toc} exclude="Overview" toHeading={3} asDisclosure />
+import TOCList, { type TocItem } from './TOCList.astro'
+
+interface Props {
+  toc: TocItem[]
+  fromHeading?: number
+  toHeading?: number
+  asDisclosure?: boolean
+  exclude?: string | string[]
+  collapse?: boolean
+  ulClassName?: string
+  liClassName?: string
+}
+
+const {
+  toc,
+  fromHeading = 1,
+  toHeading = 6,
+  asDisclosure = false,
+  exclude = '',
+  collapse = false,
+  ulClassName = '',
+  liClassName = '',
+} = Astro.props
+
+const re = new RegExp(`^(${Array.isArray(exclude) ? exclude.join('|') : exclude})$`, 'i')
+const filtered = toc.filter(
+  (h) => h.depth >= fromHeading && h.depth <= toHeading && !re.test(h.value)
+)
+
+// Nest by depth, same algorithm as pliny's createNestedList.
+const nested: TocItem[] = []
+const stack: TocItem[] = []
+for (const heading of filtered) {
+  const item: TocItem = { ...heading }
+  while (stack.length > 0 && stack[stack.length - 1].depth >= item.depth) stack.pop()
+  const parent = stack.at(-1)
+  if (parent) (parent.children ??= []).push(item)
+  else nested.push(item)
+  stack.push(item)
+}
+---
+
+{asDisclosure ? (
+  <details open={!collapse}>
+    <summary class="ml-6 pt-2 pb-2 text-xl font-bold">Table of Contents</summary>
+    <div class="ml-6">
+      <TOCList items={nested} ulClassName={ulClassName} liClassName={liClassName} />
+    </div>
+  </details>
+) : (
+  <TOCList items={nested} ulClassName={ulClassName} liClassName={liClassName} />
+)}
