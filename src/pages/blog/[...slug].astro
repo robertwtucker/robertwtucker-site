@@ -1,0 +1,70 @@
+---
+import type { GetStaticPaths } from 'astro'
+import { render } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PostLayout from '@/layouts/PostLayout.astro'
+import Link from '@/components/Link.astro'
+import Pre from '@/components/mdx/Pre.astro'
+import TableWrapper from '@/components/mdx/TableWrapper.astro'
+import TOCInline from '@/components/mdx/TOCInline.astro'
+import YouTube from '@/components/mdx/YouTube.astro'
+import { site } from '@/config/site'
+import { getAllPosts, getPublishedPosts, postUrl, type Post } from '@/lib/posts'
+
+// Every post gets a page (drafts too, reachable by direct link). Prev/next come from the
+// published list; a draft that isn't in it gets neither.
+export const getStaticPaths = (async () => {
+  const [all, published] = await Promise.all([getAllPosts(), getPublishedPosts()])
+  const link = (p?: Post) => p && { url: postUrl(p), title: p.data.title }
+  return all.map((post) => {
+    const i = published.findIndex((p) => p.id === post.id)
+    return {
+      params: { slug: post.id },
+      props: {
+        post,
+        prev: i < 0 ? undefined : link(published[i + 1]),
+        next: i < 0 ? undefined : link(published[i - 1]),
+      },
+    }
+  })
+}) satisfies GetStaticPaths
+
+const { post, prev, next } = Astro.props
+const { Content, headings } = await render(post)
+
+// MDX reads `props.toc` (<TOCInline toc={props.toc} … />); same shape as pliny's.
+const toc = headings.map((h) => ({ value: h.text, url: `#${h.slug}`, depth: h.depth }))
+const mdxComponents = { a: Link, pre: Pre, table: TableWrapper, TOCInline, YouTube }
+
+const { title, summary, date, lastmod, images } = post.data
+const url = new URL(postUrl(post), site.siteUrl).href
+const image = (Array.isArray(images) ? images[0] : images) ?? site.socialBanner
+const absolute = (src: string) => (src.includes('http') ? src : new URL(src, site.siteUrl).href)
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished: date.toISOString(),
+  dateModified: (lastmod ?? date).toISOString(),
+  description: summary,
+  image: absolute(image),
+  url,
+  author: { '@type': 'Person', name: site.author, url: site.siteUrl },
+}
+---
+
+<BaseLayout
+  title={title}
+  socialTitle={title}
+  description={summary}
+  image={image}
+  type="article"
+  publishedTime={date}
+  modifiedTime={lastmod ?? date}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <PostLayout post={post} url={url} prev={prev} next={next}>
+    <Content components={mdxComponents} toc={toc} />
+  </PostLayout>
+</BaseLayout>

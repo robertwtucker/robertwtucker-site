@@ -1,0 +1,36 @@
+---
+import Link from '@/components/Link.astro'
+
+type PostLink = { url: string; title: string }
+
+interface Props {
+  prev?: PostLink
+  next?: PostLink
+}
+
+const { prev, next } = Astro.props
+const cls =
+  'hover:text-primary-700 dark:hover:text-primary-300 text-gray-700 hover:underline hover:decoration-1 hover:underline-offset-[6px] dark:text-gray-300'
+---
+
+{(prev || next) && (
+  <nav
+    aria-label="Post navigation"
+    class="flex flex-col gap-4 pt-8 text-sm font-medium sm:flex-row sm:justify-between sm:gap-8"
+  >
+    {prev ? (
+      <Link href={prev.url} aria-label={`Previous post: ${prev.title}`} class={cls}>
+        ← {prev.title}
+      </Link>
+    ) : (
+      <span />
+    )}
+    {next ? (
+      <Link href={next.url} aria-label={`Next post: ${next.title}`} class={`${cls} sm:text-right`}>
+        {next.title} →
+      </Link>
+    ) : (
+      <span />
+    )}
+  </nav>
+)}

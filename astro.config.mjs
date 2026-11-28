@@ -5,6 +5,29 @@ import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark'
 import tailwindcss from '@tailwindcss/vite'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import { fromHtmlIsomorphic } from 'hast-util-from-html-isomorphic'
+import { existsSync } from 'node:fs'
+
+/**
+ * Render paragraphs that contain a local image (a file under public/) as <div>, as pliny's
+ * remarkImgToJsx did, so those images don't get the extra prose paragraph margins.
+ * @type {import('@astrojs/markdown-remark').RemarkPlugin}
+ */
+const remarkImageParagraphsAsDiv = () => (tree) => {
+  /** @param {any} node */
+  const walk = (node) => {
+    if (
+      node.type === 'paragraph' &&
+      node.children.some(
+        (/** @type {any} */ child) =>
+          child.type === 'image' && existsSync(`./public${decodeURI(child.url)}`)
+      )
+    ) {
+      node.data = { ...node.data, hName: 'div' }
+    }
+    node.children?.forEach(walk)
+  }
+  walk(tree)
+}
 
 // heroicon mini link, prepended to each heading (styled by .content-header-link / .linkicon).
 // No whitespace between tags: the old pipeline minified it away, and stray text nodes
@@ -44,6 +67,7 @@ export default defineConfig({
     processor: unified({
       // GFM is on by default. Smart punctuation is not: the old pipeline didn't curl quotes.
       smartypants: false,
+      remarkPlugins: [remarkImageParagraphsAsDiv],
       rehypePlugins: [
         // Must run first: Astro adds heading IDs after user plugins otherwise,
         // leaving the autolinks without targets.

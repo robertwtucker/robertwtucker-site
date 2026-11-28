@@ -8,6 +8,7 @@ import { site } from '@/config/site'
 const path = Astro.url.pathname
 // Nav hrefs end in "/", so a prefix match also covers child pages (/blog/page/2/, posts).
 const isActive = (href: string) => path === href || path.startsWith(href)
+// The search button is wired to Pagefind in Phase 6.
 ---
 
 <header
@@ -43,7 +44,6 @@ const isActive = (href: string) => path === href || path.startsWith(href)
         </Link>
       ))}
     </div>
-    <!-- Wired to Pagefind in Phase 6 -->
     <button type="button" aria-label="Search" data-search-trigger>
       <svg
         xmlns="http://www.w3.org/2000/svg"

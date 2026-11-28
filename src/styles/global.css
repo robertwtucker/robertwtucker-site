@@ -198,6 +198,12 @@ input:-webkit-autofill:focus {
   vertical-align: middle;
 }
 
+/* Shiki inlines Night Owl's background on <pre>. Keep the typography plugin's code-block
+   background (light and prose-invert), as the Prism site had; token colors stay Shiki's. See #319. */
+.prose pre.astro-code {
+  background-color: var(--tw-prose-pre-bg) !important;
+}
+
 @theme inline {
   --font-heading:
     var(--font-space-grotesk);

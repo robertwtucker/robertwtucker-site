@@ -7,10 +7,17 @@ type Props = HTMLAttributes<'a'>
 const { href, class: className = 'break-words', ...rest } = Astro.props
 const url = String(href ?? '')
 const isInternal = url.startsWith('/') || url.startsWith('#')
+
+// Next's <Link> (trailingSlash: true) added the slash to internal page paths at render time,
+// e.g. MDX "[x](/blog/foo)" -> href="/blog/foo/". Do the same; files like /static/a.png are left alone.
+const withTrailingSlash = (u: string) =>
+  u.replace(/^(\/[^?#]*?)([?#].*)?$/, (whole, path: string, rest = '') =>
+    path.endsWith('/') || /\.[a-z0-9]+$/i.test(path) ? whole : `${path}/${rest}`
+  )
 ---
 
 {isInternal ? (
-  <a class={className} href={url} {...rest}>
+  <a class={className} href={url.startsWith('/') ? withTrailingSlash(url) : url} {...rest}>
     <slot />
   </a>
 ) : (

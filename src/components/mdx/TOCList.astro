@@ -1,0 +1,24 @@
+---
+export type TocItem = { value: string; url: string; depth: number; children?: TocItem[] }
+
+interface Props {
+  items: TocItem[]
+  ulClassName?: string
+  liClassName?: string
+}
+
+const { items, ulClassName = '', liClassName = '' } = Astro.props
+---
+
+{items.length > 0 && (
+  <ul class={ulClassName}>
+    {items.map((item) => (
+      <li class={liClassName}>
+        <a href={item.url}>{item.value}</a>
+        {item.children && (
+          <Astro.self items={item.children} ulClassName={ulClassName} liClassName={liClassName} />
+        )}
+      </li>
+    ))}
+  </ul>
+)}
