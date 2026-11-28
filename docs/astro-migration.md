@@ -466,6 +466,7 @@ Port these in order. Each one should match its baseline screenshot.
 3. Resubmit the sitemap in Google Search Console (optional).
 4. After production is confirmed, delete the old `NEXT_UMAMI_ID` and `NEXT_PUBLIC_*` env vars in Vercel, and optionally switch the dashboard framework preset to Astro to match `vercel.json`. Keep `ENABLE_EXPERIMENTAL_COREPACK` and `COREPACK_ENABLE_STRICT` (they pin pnpm via `packageManager`).
 5. Rollback plan: the previous Vercel deployment can be promoted in one click. Keep the old env vars until you're past the point of rolling back.
+6. Close #297 (katex hold; katex is gone). Update the Claude memories that describe the Next setup (pliny overrides, shadcn build dep, Contentlayer-in-dev, `@next/third-parties`).
 
 ---
 
