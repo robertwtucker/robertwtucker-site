@@ -439,7 +439,7 @@ Port these in order. Each one should match its baseline screenshot.
    - Unused MDX plugins: `katex`, `rehype-katex`, `rehype-katex-notranslate`, `remark-math`, `rehype-citation`, `remark-github-blockquote-alert`, `rehype-preset-minify`, `rehype-slug`, `rehype-prism-plus` (if on Shiki)
    - Keep `class-variance-authority`, `clsx`, and `tailwind-merge` only if the ported components still use `cn()`/`cva`.
 3. Prune the `pnpm.overrides` entries that no longer apply. Run `pnpm why <pkg>` for each, and keep only the ones still resolving. Update `pnpm-workspace.yaml` `onlyBuiltDependencies` (drop `contentlayer2`, and `@tailwindcss/oxide` if not needed by `@tailwindcss/vite`; it likely still is).
-4. ESLint flat config: drop the Next configs and add `eslint-plugin-astro`. Prettier: add `prettier-plugin-astro` before `prettier-plugin-tailwindcss`. lint-staged: add `*.astro`, and drop the duplicate Prettier run on files ESLint already formats.
+4. ESLint flat config: drop the Next configs and add `eslint-plugin-astro`. Prettier: add `prettier-plugin-astro` before `prettier-plugin-tailwindcss`. lint-staged: add `*.astro`, and drop the duplicate Prettier run on files ESLint already formats. (Done, then Husky and lint-staged were removed entirely: no pre-commit hook was ever installed, and they came from the template.)
 5. `.gitignore`: add `dist/` and `.astro/`. Remove the Next, Contentlayer, `public/search.json`, and RSS entries that no longer apply.
 6. CI (`.github/workflows/ci.yaml`): steps become `pnpm install` → `pnpm typecheck` (`astro check`) → `pnpm build`. Check `dependabot.yml` for Next-specific groups and update them.
 7. Update `CLAUDE.md` (commands, architecture, content pipeline, Pagefind dev note) and `README.md` (built with Astro).
