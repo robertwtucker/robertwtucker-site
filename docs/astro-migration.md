@@ -400,7 +400,7 @@ Port these in order. Each one should match its baseline screenshot.
    - `pagefind --site dist` runs as part of `build` (Phase 1 script), or use `astro-pagefind`.
    - Add `data-pagefind-body` to the post `<article>`, so only post content is indexed, and the title as `data-pagefind-meta="title"`.
    - `Search.astro`: the header button opens a `<dialog>` containing Pagefind's UI. Wire ⌘K / Ctrl+K. Style it with Pagefind's CSS variables to match the theme in light and dark.
-   - Dev note: the index only exists after a build. Testing search means `pnpm build && pnpm preview`. Document this in `CLAUDE.md`.
+   - Dev note: the index only exists after a build. `astro dev` serves the last-built `dist/pagefind/` (a small Vite middleware in `astro.config.mjs`), so run `pnpm build` once and dev search works, with results from that build. Document this in `CLAUDE.md`.
 
 **Checkpoint:** `/feed.xml` and a sample tag feed pass a feed validator. `/sitemap.xml` includes every published route. Search finds posts by title and body text in preview.
 

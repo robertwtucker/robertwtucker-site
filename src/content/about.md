@@ -4,8 +4,6 @@ occupation: Principal Solution Architect
 company: Quadient
 ---
 
-#
-
 Robert Tucker is a senior technical generalist — a developer, integrator, and
 solution architect with three decades of receipts. He's currently a [Principal
 Solution Architect at Quadient](https://quadient.com), where he focuses on
@@ -44,7 +42,7 @@ In case you were wondering, this site is:
 
 - Coded with [LazyVim](https://www.lazyvim.org/) and occasionally
   [Visual Studio Code](https://code.visualstudio.com/) on a Mac.
-- Built using [Next.js](https://nextjs.org).
+- Built using [Astro](https://astro.build).
 - Hosted on [Vercel](https://vercel.com/home).
 - [Open source](https://github.com/robertwtucker/robertwtucker-site) and made
   available under the [MIT License](https://github.com/robertwtucker/robertwtucker.github.io/blob/master/LICENSE.md).
