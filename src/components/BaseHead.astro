@@ -63,7 +63,9 @@ const { umamiWebsiteId, umamiScriptSrc, telemetryDeckAppId, telemetryDeckTestMod
   window.__setTheme = (theme) => {
     try {
       localStorage.setItem('theme', theme)
-    } catch {}
+    } catch {
+      // Storage unavailable (e.g. blocked); the theme still applies for this page.
+    }
     apply(theme)
   }
   window.__getTheme = stored
