@@ -1,0 +1,33 @@
+---
+import type { GetStaticPaths } from 'astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PostListLayout from '@/layouts/PostListLayout.astro'
+import { site } from '@/config/site'
+import { getPublishedPosts, getTagCounts, pageSlice, postsWithTag, totalPages } from '@/lib/posts'
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts()
+  return Object.keys(getTagCounts(posts)).flatMap((tag) => {
+    const tagged = postsWithTag(posts, tag)
+    const pages = Math.max(1, totalPages(tagged.length, site.postsPerPage))
+    return Array.from({ length: pages }, (_, i) => ({
+      params: { tag, page: String(i + 1) },
+      props: { posts: tagged, page: i + 1, pages },
+    }))
+  })
+}) satisfies GetStaticPaths
+
+const { tag } = Astro.params
+const { posts, page, pages } = Astro.props
+const title = `Tagged: ${tag.split(' ').join('-').toUpperCase()}`
+---
+
+<BaseLayout>
+  <PostListLayout
+    title={title}
+    posts={pageSlice(posts, page, site.postsPerPage)}
+    basePath={`tags/${tag}`}
+    currentPage={page}
+    totalPages={pages}
+  />
+</BaseLayout>

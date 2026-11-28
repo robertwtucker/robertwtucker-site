@@ -5,4 +5,9 @@ import { site } from '@/config/site'
  * UTC: pliny's formatDate used the build machine's zone, which only matched in UTC (Vercel).
  */
 export const formatDate = (date: Date, locale: string = site.locale) =>
-  date.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+  date.toLocaleDateString(locale, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })

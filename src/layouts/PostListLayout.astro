@@ -1,0 +1,49 @@
+---
+// Drives /blog/ and /tags/<tag>/ lists (optionally with a featured post on top).
+import FeaturedPost from '@/components/list/FeaturedPost.astro'
+import PostListCard from '@/components/list/PostListCard.astro'
+import ListPagination from '@/components/list/ListPagination.astro'
+import type { Post } from '@/lib/posts'
+
+interface Props {
+  title: string
+  posts: Post[]
+  basePath: string
+  currentPage: number
+  totalPages: number
+  featured?: Post
+}
+
+const { title, posts, basePath, currentPage, totalPages, featured } = Astro.props
+---
+
+<div class="pt-6 pb-8">
+  <h1 class="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
+    {title}
+  </h1>
+  <hr class="my-6 border-gray-200 dark:border-gray-700" />
+
+  {featured && (
+    <>
+      <FeaturedPost post={featured} />
+      <hr class="my-6 border-gray-200 dark:border-gray-700" />
+    </>
+  )}
+
+  <div class="max-w-3xl">
+    {posts.length === 0 ? (
+      <p class="text-gray-500 dark:text-gray-400">No posts yet.</p>
+    ) : (
+      <ul class="divide-y divide-gray-200 dark:divide-gray-700">
+        {posts.map((post) => (
+          <li>
+            <PostListCard post={post} />
+          </li>
+        ))}
+      </ul>
+    )}
+    {totalPages > 1 && (
+      <ListPagination basePath={basePath} currentPage={currentPage} totalPages={totalPages} />
+    )}
+  </div>
+</div>

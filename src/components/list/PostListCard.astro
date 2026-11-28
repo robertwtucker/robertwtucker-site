@@ -1,0 +1,39 @@
+---
+import Link from '@/components/Link.astro'
+import Tag from '@/components/Tag.astro'
+import DraftPill from '@/components/post/DraftPill.astro'
+import { formatDate } from '@/lib/format'
+import { postUrl, readingTime, type Post } from '@/lib/posts'
+
+interface Props {
+  post: Post
+}
+
+const { post } = Astro.props
+const { date, title, summary, tags, draft } = post.data
+---
+
+<article class="relative py-6">
+  <div class="flex flex-wrap items-center gap-x-2 text-xs font-medium tracking-wide text-gray-500 uppercase dark:text-gray-400">
+    {draft && <DraftPill variant="text" />}
+    <time datetime={date.toISOString()}>{formatDate(date)}</time>
+    <span aria-hidden="true">·</span>
+    <span>{readingTime(post)}</span>
+  </div>
+  <h2 class="mt-2 text-2xl font-bold tracking-tight">
+    <Link
+      href={postUrl(post)}
+      class="hover:text-primary-700 dark:hover:text-primary-300 text-gray-900 after:absolute after:inset-0 after:content-[''] dark:text-gray-100"
+    >
+      {title}
+    </Link>
+  </h2>
+  <p class="mt-2 line-clamp-2 text-base text-gray-700 dark:text-gray-300">{summary ?? ''}</p>
+  {tags.length > 0 && (
+    <div class="relative z-10 mt-3 flex flex-wrap">
+      {tags.map((tag) => (
+        <Tag text={tag} />
+      ))}
+    </div>
+  )}
+</article>
