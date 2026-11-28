@@ -204,6 +204,47 @@ input:-webkit-autofill:focus {
   background-color: var(--tw-prose-pre-bg) !important;
 }
 
+/* Pagefind Component UI theme (search modal). Its CSS loads at runtime and sets defaults on
+   :root, so these use :root:root / :root.dark to win regardless of order. Dark follows the
+   site's .dark class rather than Pagefind's data-pf-theme attribute. */
+:root:root {
+  --pf-font: var(--font-sans);
+  --pf-text: var(--color-gray-900);
+  --pf-text-secondary: var(--color-gray-600);
+  --pf-text-muted: var(--color-gray-500);
+  --pf-background: #fff;
+  --pf-border: var(--color-gray-200);
+  --pf-border-focus: var(--color-primary-500);
+  --pf-hover: var(--color-gray-100);
+  --pf-mark: var(--color-primary-700);
+  --pf-skeleton: var(--color-gray-100);
+  --pf-skeleton-shine: var(--color-gray-50);
+  --pf-outline-focus: var(--color-primary-500);
+}
+
+:root.dark {
+  --pf-text: var(--color-gray-100);
+  --pf-text-secondary: var(--color-gray-400);
+  --pf-text-muted: var(--color-gray-500);
+  --pf-background: var(--color-gray-900);
+  --pf-border: var(--color-gray-700);
+  --pf-border-focus: var(--color-primary-400);
+  --pf-hover: var(--color-gray-800);
+  --pf-mark: var(--color-primary-300);
+  --pf-skeleton: var(--color-gray-800);
+  --pf-skeleton-shine: var(--color-gray-700);
+  --pf-outline-focus: var(--color-primary-400);
+  --pf-scroll-shadow: rgba(255, 255, 255, 0.1);
+  --pf-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --pf-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --pf-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --pf-error-bg: #2a1a1a;
+  --pf-error-border: #5c2828;
+  --pf-error-text: #f87171;
+  --pf-error-text-secondary: #ef4444;
+  --pf-modal-backdrop: rgba(0, 0, 0, 0.7);
+}
+
 @theme inline {
   --font-heading:
     var(--font-space-grotesk);
