@@ -25,8 +25,7 @@ export const site = {
     umamiWebsiteId: env.PUBLIC_UMAMI_ID,
     umamiScriptSrc: 'https://cloud.umami.is/script.js',
     telemetryDeckAppId: env.PUBLIC_TELEMETRYDECK_APP_ID,
-    /** Vercel exposes PUBLIC_VERCEL_ENV to Astro builds (was NEXT_PUBLIC_VERCEL_ENV). */
-    telemetryDeckTestMode: env.PUBLIC_VERCEL_ENV !== 'production',
+    telemetryDeckTestMode: env.PUBLIC_DEPLOY_ENV !== 'production',
   },
 
   giscus: {
