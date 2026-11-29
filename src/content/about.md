@@ -42,9 +42,9 @@ injuries, or damages from the display or use of this information.
 In case you were wondering, this site is:
 
 - Coded with [LazyVim](https://www.lazyvim.org/) and occasionally
-  [Visual Studio Code](https://code.visualstudio.com/) on a Mac.
+  [Zed](https://zed.dev/) on a Mac.
 - Built using [Astro](https://astro.build).
-- Hosted on [Vercel](https://vercel.com/home).
+- Hosted on [AWS](https://aws.amazon.com/) (S3 and CloudFront).
 - [Open source](https://github.com/robertwtucker/robertwtucker-site) and made
   available under the [MIT License](https://github.com/robertwtucker/robertwtucker.github.io/blob/master/LICENSE.md).
 
