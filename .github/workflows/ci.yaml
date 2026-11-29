@@ -11,9 +11,10 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment: ${{ github.event_name == 'push' && 'Production' || '' }}
+    # No `environment:` here: any job that references one creates a GitHub deployment record.
+    # PUBLIC_* values are repository-level variables (not secret), so PR builds can read them too.
     env:
-      PUBLIC_DEPLOY_ENV: ${{ vars.PUBLIC_DEPLOY_ENV }}
+      PUBLIC_DEPLOY_ENV: ${{ github.event_name == 'push' && 'production' || 'preview' }}
       PUBLIC_GISCUS_REPO: ${{ vars.PUBLIC_GISCUS_REPO }}
       PUBLIC_GISCUS_REPOSITORY_ID: ${{ vars.PUBLIC_GISCUS_REPOSITORY_ID }}
       PUBLIC_GISCUS_CATEGORY: ${{ vars.PUBLIC_GISCUS_CATEGORY }}
