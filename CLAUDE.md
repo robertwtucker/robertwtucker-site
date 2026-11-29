@@ -18,14 +18,14 @@ The package manager is **pnpm** (version pinned in `package.json#packageManager`
 
 ## Architecture
 
-A personal blog/portfolio built with **Astro 7** (static output) and **Tailwind CSS v4**, deployed to Vercel from a single long-running `master` branch. Originally adapted from timlrx's tailwind-nextjs-starter-blog; migrated from Next.js/Contentlayer/Pliny in v0.4.0 (plan and baseline in `docs/astro-migration.md`, `docs/migration/`). No UI framework: components are `.astro` files with small `<script>` tags.
+A personal blog/portfolio built with **Astro 7** (static output) and **Tailwind CSS v4**, hosted on AWS (private S3 bucket behind CloudFront) and deployed by GitHub Actions from a single long-running `master` branch. Originally adapted from timlrx's tailwind-nextjs-starter-blog; migrated from Next.js/Contentlayer/Pliny in v0.4.0 (plan and baseline in `docs/astro-migration.md`, `docs/migration/`). No UI framework: components are `.astro` files with small `<script>` tags.
 
 ### Content
 
 - Posts: `src/content/blog/*.mdx`, a content collection defined in `src/content.config.ts` (Zod from `astro/zod`). Frontmatter: `title`, `date`, `tags`, `draft`, `summary`, `images`, `lastmod` (also allowed: `layout`, `canonicalUrl`).
 - About page: `src/content/about.md`, imported directly by `src/pages/about.astro` (not a collection). Its frontmatter holds only `title` (page heading; also satisfies markdownlint MD041), `avatar`, `occupation`, `company`.
 - Helpers in `src/lib/posts.ts`: `getAllPosts` (drafts included, for post pages), `getPublishedPosts` (drafts hidden in production; for lists, tags, feeds, sitemap), `getTagCounts`, `postsWithTag`, `postUrl`, `readingTime`, pagination.
-- Dates format in UTC (`src/lib/format.ts`) so local and Vercel builds agree.
+- Dates format in UTC (`src/lib/format.ts`) so local and CI builds agree.
 - Markdown runs through the **unified** processor (not Astro 7's default Sätteri): `rehypeHeadingIds` then `rehype-autolink-headings`, smart punctuation off, Shiki `night-owl`. These are parity overrides tracked in #317–#319.
 - MDX components (passed via `<Content components>` in `src/pages/blog/[...slug].astro`): `a` → `Link`, `pre` → `mdx/Pre` (copy button), `table` → `mdx/TableWrapper`, `TOCInline` (reads `props.toc`), `YouTube`.
 
@@ -45,9 +45,10 @@ A personal blog/portfolio built with **Astro 7** (static output) and **Tailwind 
 
 ### Configuration
 
-- `src/config/site.ts`: site metadata and the single source of author identity (name, social links). Env vars (read via `import.meta.env`): `PUBLIC_UMAMI_ID` (Production only), `PUBLIC_TELEMETRYDECK_APP_ID`, `PUBLIC_GISCUS_REPO`, `PUBLIC_GISCUS_REPOSITORY_ID`, `PUBLIC_GISCUS_CATEGORY`, `PUBLIC_GISCUS_CATEGORY_ID`; `PUBLIC_VERCEL_ENV` comes from Vercel. Analytics render only in production builds with an ID set.
+- `src/config/site.ts`: site metadata and the single source of author identity (name, social links). Env vars (read via `import.meta.env`): `PUBLIC_UMAMI_ID` (Production only), `PUBLIC_TELEMETRYDECK_APP_ID`, `PUBLIC_GISCUS_REPO`, `PUBLIC_GISCUS_REPOSITORY_ID`, `PUBLIC_GISCUS_CATEGORY`, `PUBLIC_GISCUS_CATEGORY_ID` (GitHub repository variables), and `PUBLIC_DEPLOY_ENV`, which CI sets to `production` for pushes to `master` and `preview` otherwise (TelemetryDeck test mode keys off it). Analytics render only in production builds with an ID set.
 - `src/config/nav.ts`, `src/data/projects.ts`, `src/data/talks.ts`.
-- `vercel.json`: framework/build settings, `trailingSlash`, security headers and CSP (add any new third-party script, style, or frame host there).
+- Deploy: `.github/workflows/ci.yaml`. Every push and PR builds; pushes to `master` also run the `deploy` job (`Production` environment): GitHub OIDC → IAM role, `aws s3 sync` (`_astro/` immutable, everything else `max-age=0, must-revalidate`), CloudFront invalidation. AWS settings are `Production` environment variables (`AWS_ROLE_ARN`, `AWS_REGION`, `S3_BUCKET`, `CF_DISTRIBUTION_ID`).
+- Hosting config lives in AWS, not the repo. Two CloudFront Functions on the default behavior: viewer request appends `index.html` to directory paths and 301s extensionless paths to the trailing-slash URL; viewer response sets the security headers and **CSP** (add any new third-party script, style, frame, or connect host there). 403/404 map to `/404.html`.
 
 ### Styling
 
