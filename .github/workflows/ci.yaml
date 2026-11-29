@@ -1,25 +1,70 @@
-name: Node.js CI
+name: CI
 on:
   push:
     branches: [master]
   pull_request:
     branches: [master]
+
 env:
   NODE_VERSION: 24
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment: ${{ github.event_name == 'push' && 'Production' || '' }}
+    env:
+      PUBLIC_DEPLOY_ENV: ${{ vars.PUBLIC_DEPLOY_ENV }}
+      PUBLIC_GISCUS_REPO: ${{ vars.PUBLIC_GISCUS_REPO }}
+      PUBLIC_GISCUS_REPOSITORY_ID: ${{ vars.PUBLIC_GISCUS_REPOSITORY_ID }}
+      PUBLIC_GISCUS_CATEGORY: ${{ vars.PUBLIC_GISCUS_CATEGORY }}
+      PUBLIC_GISCUS_CATEGORY_ID: ${{ vars.PUBLIC_GISCUS_CATEGORY_ID }}
+      PUBLIC_TELEMETRYDECK_APP_ID: ${{ vars.PUBLIC_TELEMETRYDECK_APP_ID }}
+      PUBLIC_UMAMI_ID: ${{ vars.PUBLIC_UMAMI_ID }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
-      - name: Use Node.js
-        uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
-      - name: Install dependencies
-        run: pnpm install
-      - name: Type check
-        run: pnpm run typecheck
-      - name: Build
-        run: pnpm run build
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build          # already runs astro check
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: dist
+          path: dist
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    environment:
+      name: Production
+      url: https://robertwtucker.com
+    permissions:
+      id-token: write
+      contents: read
+    concurrency: Production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Sync hashed assets (long cache)
+        run: >
+          aws s3 sync dist/_astro s3://${{ vars.S3_BUCKET }}/_astro
+          --delete --cache-control "public,max-age=31536000,immutable"
+      - name: Sync everything else (revalidate)
+        run: >
+          aws s3 sync dist s3://${{ vars.S3_BUCKET }}
+          --delete --exclude "_astro/*"
+          --cache-control "public,max-age=0,must-revalidate"
+      - name: Invalidate CloudFront
+        run: >
+          aws cloudfront create-invalidation
+          --distribution-id ${{ vars.CF_DISTRIBUTION_ID }} --paths "/*"
