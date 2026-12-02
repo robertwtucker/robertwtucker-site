@@ -40,7 +40,7 @@ const servePagefindInDev = {
 
 /**
  * Markdown images, as pliny's remarkImgToJsx + next/image rendered them: lazy-loaded, and a
- * paragraph containing a local image (a file under public/) renders as <div>, so those images
+ * paragraph containing a local image (a path, not a full URL) renders as <div>, so those images
  * don't get the extra prose paragraph margins.
  * @type {MdastPlugin}
  */
@@ -54,11 +54,7 @@ const markdownImages = {
     })
   },
   paragraph(node, ctx) {
-    if (
-      node.children.some(
-        (child) => child.type === 'image' && existsSync(`./public${decodeURI(child.url)}`)
-      )
-    ) {
+    if (node.children.some((child) => child.type === 'image' && !URL.canParse(child.url))) {
       ctx.setField(node, 'data', { ...node.data, hName: 'div' })
     }
   },
@@ -138,6 +134,8 @@ export default defineConfig({
       display: 'swap',
     },
   ],
+  // Responsive srcset/sizes for astro:assets images, including Markdown images in posts.
+  image: { layout: 'constrained' },
   markdown: {
     // Light and dark code themes. defaultColor: false emits only --shiki-light/--shiki-dark
     // variables (no inline colors); global.css picks the pair for the current mode.

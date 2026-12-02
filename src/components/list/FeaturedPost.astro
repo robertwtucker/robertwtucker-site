@@ -1,9 +1,11 @@
 ---
 // Featured slot at the top of /blog/: banner variant when the post has an image.
+import { Image } from 'astro:assets'
 import Link from '@/components/Link.astro'
 import Tag from '@/components/Tag.astro'
 import DraftPill from '@/components/post/DraftPill.astro'
 import { formatDate } from '@/lib/format'
+import { imageAsset } from '@/lib/images'
 import { postUrl, readingTime, type Post } from '@/lib/posts'
 
 interface Props {
@@ -19,9 +21,11 @@ const url = postUrl(post)
 {image ? (
   <article class="relative overflow-hidden rounded-lg">
     <div class="relative h-[220px] w-full sm:h-[260px] md:h-[300px]">
-      <img
-        src={image}
+      <Image
+        src={imageAsset(image)}
         alt={title}
+        width={1024}
+        loading="eager"
         fetchpriority="high"
         class="absolute inset-0 h-full w-full object-cover"
       />

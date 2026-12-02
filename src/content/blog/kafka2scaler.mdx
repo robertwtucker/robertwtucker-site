@@ -41,7 +41,7 @@ The [Spring](https://spring.io) framework is a project that was started back in 
 
 From an integration perspective, we will be using Camel to implement the [_Message Gateway_ pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingGateway.html). As per the pattern, Camel handles all of the communication with Kafka so Scaler will not require any Kafka-specific code or configuration.
 
-![Messaging Gateway pattern](/static/images/kafka2scaler/messaging-gateway.png)
+![Messaging Gateway pattern](../../assets/images/kafka2scaler/messaging-gateway.png)
 
 ## How-To Guide
 
@@ -75,17 +75,17 @@ In many cases, the Scaler workflow(s) we will need to integrate with (invoke) wi
 
    You can either drag and drop the components from the palette to the canvas or just double-click them in the palette to move them over. Once finished, make sure that the components are all linked together in the aforementioned order.
 
-   ![Scaler workflow components linked](/static/images/kafka2scaler/scaler-workflow.png)
+   ![Scaler workflow components linked](../../assets/images/kafka2scaler/scaler-workflow.png)
 
 4. Edit the **HTTP Input** component. Enter `simplews` for the _URL Endpoint_ and set the _API authentication group_ to _no authentication_. Take note of the _Request URL_. We will need this information later in order to contact this workflow via HTTP. Be sure to click _OK_ to close the component detail popup and not the _X_ so that the changes made will be persisted in memory.
 
-   ![HTTP Input component](/static/images/kafka2scaler/http-input.png)
+   ![HTTP Input component](../../assets/images/kafka2scaler/http-input.png)
 
 5. Open the **Script** component. In the _Variables_ tab, click the _Required_ checkbox for the _body_ variable.
 
 6. Add a simple line of script, `console.info(getvar("body"))`, in the code area. This will allow us to see exactly what was passed to Scaler in the body of the HTTP request from the _Job_ details once the request is completed. Click _OK_ to close the window.
 
-   ![Script component](/static/images/kafka2scaler/script-component.png)
+   ![Script component](../../assets/images/kafka2scaler/script-component.png)
 
 7. Edit the **HTTP Output** component, setting the _Response Type_ to _Confirmation (HTTP 204)_ before clicking _OK_.
 
@@ -143,7 +143,7 @@ As mentioned previously, there is an option to use a Docker container based on t
 
 1. In the browser, navigate to the Spring Initializr at [https://start.spring.io](https://start.spring.io).
 
-   ![Spring Initializr](/static/images/kafka2scaler/spring-initializr.png)
+   ![Spring Initializr](../../assets/images/kafka2scaler/spring-initializr.png)
 
 2. Choose _Gradle Project_ as the type of project and leave the _Language_ and _Spring Boot_ settings at their default.
 
@@ -262,7 +262,7 @@ This starts Kafka's _Console Producer_. Anything typed on the line will be sent 
 
 If you look back at the terminal window/command prompt running our Java application with Camel, you should see entries in the log similar to the image that follows:
 
-![Console Log Output](/static/images/kafka2scaler/log-output.png)
+![Console Log Output](../../assets/images/kafka2scaler/log-output.png)
 
 You can exit the _Console Producer_ by typing `Control+C`.
 
@@ -278,7 +278,7 @@ While the log output told us that Scaler returned `HTTP 204` like we configured 
 
 4. Select the _Script_ component in the _Job Details_ window and the _Script Log_ should show the JSON payload we sent to Kafka.
 
-   ![Job Details](/static/images/kafka2scaler/job-details.png)
+   ![Job Details](../../assets/images/kafka2scaler/job-details.png)
 
 Aaand we're done! You have now successfully sent a message to Inspire Scaler via Apache Kafka! Congratulations!
 
