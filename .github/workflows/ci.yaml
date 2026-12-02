@@ -56,10 +56,12 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
+      # Upload new hashed assets before the HTML that references them, and never delete old
+      # ones: pages already loaded (or briefly still cached) keep requesting them.
       - name: Sync hashed assets (long cache)
         run: >
           aws s3 sync dist/_astro s3://${{ vars.S3_BUCKET }}/_astro
-          --delete --cache-control "public,max-age=31536000,immutable"
+          --cache-control "public,max-age=31536000,immutable"
       - name: Sync everything else (revalidate)
         run: >
           aws s3 sync dist s3://${{ vars.S3_BUCKET }}
