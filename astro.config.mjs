@@ -139,8 +139,9 @@ export default defineConfig({
     },
   ],
   markdown: {
-    // The site's code blocks are dark in both themes today (Prism Night Owl), so one theme.
-    shikiConfig: { theme: 'night-owl' },
+    // Light and dark code themes. defaultColor: false emits only --shiki-light/--shiki-dark
+    // variables (no inline colors); global.css picks the pair for the current mode.
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },
     processor: satteri({
       mdastPlugins: [markdownImages],
       hastPlugins: [satteriHeadingIdsPlugin(), headingLinks],

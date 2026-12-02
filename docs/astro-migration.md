@@ -48,7 +48,7 @@ Astro 7 (not 6) is in use. Where its defaults would change the site's output, th
 
 - ~~#317: unified pipeline instead of Sätteri (keeps `rehype-autolink-headings` markup)~~ Resolved: on Sätteri, with an in-repo plugin reproducing the heading markup
 - ~~#318: smart punctuation off (old pipeline didn't curl quotes or convert dashes)~~ Resolved: on (Astro default)
-- #319: single Shiki `night-owl` theme instead of dual light/dark (code blocks are dark in both modes today)
+- ~~#319: single Shiki `night-owl` theme instead of dual light/dark (code blocks are dark in both modes today)~~ Resolved: dual `github-light` / `github-dark`
 
 ---
 

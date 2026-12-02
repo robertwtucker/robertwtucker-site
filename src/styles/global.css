@@ -198,10 +198,25 @@ input:-webkit-autofill:focus {
   vertical-align: middle;
 }
 
-/* Shiki inlines Night Owl's background on <pre>. Keep the typography plugin's code-block
-   background (light and prose-invert), as the Prism site had; token colors stay Shiki's. See #319. */
-.prose pre.astro-code {
-  background-color: var(--tw-prose-pre-bg) !important;
+/* Shiki dual themes (github-light / github-dark, #319). Shiki only sets --shiki-* variables
+   (defaultColor: false), so apply the current mode's colors here. Light mode uses gray-50 rather
+   than the theme's white so code blocks stand out from the page. */
+.astro-code,
+.astro-code span {
+  color: var(--shiki-light);
+}
+
+.astro-code {
+  background-color: var(--color-gray-50);
+}
+
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark);
+}
+
+.dark .astro-code {
+  background-color: var(--shiki-dark-bg);
 }
 
 /* Pagefind Component UI theme (search modal). Its CSS loads at runtime and sets defaults on
