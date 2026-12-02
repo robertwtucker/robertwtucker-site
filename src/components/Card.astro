@@ -1,10 +1,12 @@
 ---
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
 import Link from './Link.astro'
 
 interface Props {
   title: string
   description: string
-  imgSrc?: string
+  imgSrc?: ImageMetadata
   href?: string
 }
 
@@ -21,21 +23,19 @@ const { title, description, imgSrc, href } = Astro.props
     {imgSrc &&
       (href ? (
         <Link href={href} aria-label={`Link to ${title}`}>
-          <img
+          <Image
             alt={title}
             src={imgSrc}
-            width="544"
-            height="306"
+            width={544}
             loading="lazy"
             class="object-cover object-center md:h-36 lg:h-48"
           />
         </Link>
       ) : (
-        <img
+        <Image
           alt={title}
           src={imgSrc}
-          width="544"
-          height="306"
+          width={544}
           loading="lazy"
           class="object-cover object-center md:h-36 lg:h-48"
         />

@@ -1,8 +1,10 @@
 ---
+import { Image } from 'astro:assets'
 import { slug } from 'github-slugger'
 import Tag from '@/components/Tag.astro'
 import DraftPill from './DraftPill.astro'
 import { formatDate } from '@/lib/format'
+import { imageAsset } from '@/lib/images'
 
 interface Props {
   title: string
@@ -20,9 +22,11 @@ const { title, date, tags, readingTime, authorName, image, draft } = Astro.props
 {image ? (
   <header class="relative -mx-4 mb-8 overflow-hidden sm:-mx-6 md:-mx-8 xl:-mx-0 xl:rounded-lg">
     <div class="relative aspect-[16/9] w-full sm:aspect-[2/1]">
-      <img
-        src={image}
+      <Image
+        src={imageAsset(image)}
         alt={title}
+        width={1024}
+        loading="eager"
         fetchpriority="high"
         class="absolute inset-0 h-full w-full object-cover"
       />
