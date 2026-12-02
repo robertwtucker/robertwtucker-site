@@ -26,7 +26,7 @@ A personal blog/portfolio built with **Astro 7** (static output) and **Tailwind 
 - About page: `src/content/about.md`, imported directly by `src/pages/about.astro` (not a collection). Its frontmatter holds only `title` (page heading; also satisfies markdownlint MD041), `avatar`, `occupation`, `company`.
 - Helpers in `src/lib/posts.ts`: `getAllPosts` (drafts included, for post pages), `getPublishedPosts` (drafts hidden in production; for lists, tags, feeds, sitemap), `getTagCounts`, `postsWithTag`, `postUrl`, `readingTime`, pagination.
 - Dates format in UTC (`src/lib/format.ts`) so local and CI builds agree.
-- Markdown runs through **Sätteri** (Astro 7's default), configured in `astro.config.mjs`: mdast plugin `markdownImages` (lazy images; a paragraph holding a local image renders as `<div>`), then hast plugins `satteriHeadingIdsPlugin()` and `headingLinks` (the heading anchor + link icon). Smart punctuation is on (Astro default). Shiki `night-owl`: parity override tracked in #319.
+- Markdown runs through **Sätteri** (Astro 7's default), configured in `astro.config.mjs`: mdast plugin `markdownImages` (lazy images; a paragraph holding a local image renders as `<div>`), then hast plugins `satteriHeadingIdsPlugin()` and `headingLinks` (the heading anchor + link icon). Smart punctuation is on (Astro default). Shiki dual themes `github-light` / `github-dark` with `defaultColor: false`; the per-mode colors are applied in `global.css`.
 - MDX components (passed via `<Content components>` in `src/pages/blog/[...slug].astro`): `a` → `Link`, `pre` → `mdx/Pre` (copy button), `table` → `mdx/TableWrapper`, `TOCInline` (reads `props.toc`), `YouTube`.
 
 ### Routing
