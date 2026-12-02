@@ -142,8 +142,6 @@ export default defineConfig({
     // The site's code blocks are dark in both themes today (Prism Night Owl), so one theme.
     shikiConfig: { theme: 'night-owl' },
     processor: satteri({
-      // GFM is on by default. Smart punctuation is not: the old pipeline didn't curl quotes.
-      features: { smartPunctuation: false },
       mdastPlugins: [markdownImages],
       hastPlugins: [satteriHeadingIdsPlugin(), headingLinks],
     }),
