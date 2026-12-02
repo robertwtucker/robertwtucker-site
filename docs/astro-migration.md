@@ -47,7 +47,7 @@ This plan is the handoff document for a Claude Code session. Work through the ph
 Astro 7 (not 6) is in use. Where its defaults would change the site's output, the migration overrides them for parity. Each override is a GitHub issue to revisit after the post-migration comparison. **Any new override gets an issue and a line here.**
 
 - ~~#317: unified pipeline instead of Sätteri (keeps `rehype-autolink-headings` markup)~~ Resolved: on Sätteri, with an in-repo plugin reproducing the heading markup
-- #318: smart punctuation off (old pipeline didn't curl quotes or convert dashes)
+- ~~#318: smart punctuation off (old pipeline didn't curl quotes or convert dashes)~~ Resolved: on (Astro default)
 - #319: single Shiki `night-owl` theme instead of dual light/dark (code blocks are dark in both modes today)
 
 ---
