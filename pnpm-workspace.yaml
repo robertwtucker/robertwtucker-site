@@ -1,3 +1,5 @@
-onlyBuiltDependencies:
-  - '@tailwindcss/oxide'
-  - esbuild
+allowBuilds:
+  esbuild: true
+
+overrides:
+  postcss-selector-parser@6: 6.1.6
