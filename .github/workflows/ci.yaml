@@ -29,6 +29,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
+      - run: pnpm run format:check
       - run: pnpm run build          # already runs astro check
       - uses: actions/upload-artifact@v7
         if: github.event_name == 'push'
