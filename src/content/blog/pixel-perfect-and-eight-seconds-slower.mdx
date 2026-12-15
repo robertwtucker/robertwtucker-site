@@ -1,0 +1,47 @@
+---
+title: 'Pixel-perfect and eight seconds slower'
+date: '2026-12-15'
+tags: ['ai', 'lab-note']
+draft: false
+summary: "Moving this site to Astro, my baseline screenshots and pixel diffs both came back green, and neither caught the real problems: a baseline built a day early, and a post that looked identical but took eight seconds to paint."
+---
+
+*A lab note from moving this site to Astro. A companion to [A green check that checks nothing](https://robertwtucker.com/blog/a-green-check-that-checks-nothing/): different project, same lesson.*
+
+This site moved off Next.js in late November. The reason was mundane: the content layer stopped regenerating in the dev server, so a new post 404'd until I ran a manual build. The goal was strict parity. Same pages, same URLs, same look, nothing a reader would notice.
+
+I ran it with Claude Code against a written plan, and the plan's first phase touched nothing. Build the old site, list every route (96 of them), save the feed and the sitemap, and take 52 screenshots: thirteen pages, light and dark, desktop and mobile. Every later phase had to match that baseline before moving on.
+
+Two things went wrong anyway. Neither was caught by the check I'd built to catch it.
+
+## The baseline was a day early
+
+Two phases in, Claude flagged a mismatch. The Finovate post's frontmatter says `date: '2017-11-04'`. The baseline screenshot said November 3.
+
+Production said November 4.
+
+The old date formatter used the build machine's time zone. Vercel builds in UTC, so the live site was right. My laptop builds in US Central, where midnight UTC on the 4th is still the evening of the 3rd. Every date in my safety net was a day early.
+
+If I'd trusted the baseline, there were two ways to lose. Match it, and I'd ship a bug the live site never had. Flag the correct dates as regressions, and I'd spend a morning "fixing" them. The new code formats in UTC now, and I later rebuilt the whole baseline from a UTC build of the old site.
+
+I wrote a whole post about this a couple of weeks earlier. [Prod has no test data](https://robertwtucker.com/blog/prod-has-no-test-data/) was about trusting a copy of the environment instead of the environment. Here the copy was my own reference image, taken earlier that day, by me.
+
+## Pixel-perfect and eight seconds slower
+
+By the last phase, the screenshot comparison looked excellent. Most pages differed by a few dozen pixels at most, and those were the avatar being scaled by the browser instead of by Next. I had a page of diffs that said, page after page, _same_.
+
+Then Lighthouse. The home page was faster than before on every speed metric. The longest post on the site, a Kafka integration walkthrough with seven screenshots, took 8.0 seconds to paint on a simulated phone. The old site took 3.1. It downloaded about 1.3 MB where the old one downloaded 398 KB.
+
+Next's image component had been adding `loading="lazy"` to every image in a post. The plain `<img>` tags in the new build didn't, so all seven full-size PNGs downloaded before anything else could paint.
+
+The part I keep coming back to is why the screenshots couldn't see it. My capture script scrolls to the bottom of every page before taking the shot, so lazy-loaded embeds have a chance to load. On the old site, that scroll loaded the images. On the new site, they were already loaded. Either way the final frame was identical. The harness erased the exact difference I needed it to show.
+
+The fix was two attributes in the Markdown pipeline. The post now paints in 1.5 seconds and downloads 87 KB up front, faster than it ever did on Next.
+
+## What I'm keeping
+
+Neither check was broken. The baseline faithfully recorded what my machine built. The diff faithfully reported that the pages looked the same. Each one answered its question correctly, and each question was narrower than the one I thought I was asking.
+
+"Same" means nothing without an axis. Same pixels says nothing about bytes. Same output on my machine says nothing about the machine that builds production. The checks that caught these were the ones pointed at a different axis: comparing against the live site instead of my copy of it, and measuring what loads instead of what shows.
+
+So for the next migration: name what can differ besides how a page looks (time zone, network, load order), and give each one its own check. And when a check comes back green, ask what it would have said if the answer were no.
