@@ -1,0 +1,65 @@
+---
+title: "Not found isn't gone"
+date: '2026-12-22'
+tags: ['ai', 'generalist-integrator', 'ios']
+draft: false
+summary: 'KFinder, my app for people on warfarin, could say "No Results" for kale when the search had simply failed. The same day, I found it could lose track of a blood test reminder just because the reminder hadn''t synced yet. Both bugs were in code that handled the empty case, and neither piece of code asked how it knew.'
+---
+
+Kale is one of the highest vitamin K foods there is. Vitamin K works against warfarin, so if you take that drug, kale is exactly the kind of thing you'd want to look up.
+
+KFinder is the iOS app I wrote for people in that position. Until version 1.4, you could search it for kale and be told "No Results."
+
+Kale was in the database the whole time. The app had asked the USDA's food data server, the server had choked on the request, and KFinder passed that along as an answer.
+
+---
+
+I only went looking because of an article. Someone had nearly failed an interview over a search screen that showed the wrong results, and I thought my app probably had that covered. I asked Claude to check it with me.
+
+The article's bug was mostly covered. What we found next to it was worse. KFinder said "No Results" when a search had failed. It said it when a search was still running. It even flashed it between keystrokes, for searches it had canceled because I was still typing.
+
+I've written about empty answers before. In [Make the silence loud](/blog/make-the-silence-loud/), a tool handed back an empty list and the agent reading it told me I had no projects in that part of my vault. The tool never said that. It said nothing, and the agent filled in the rest.
+
+KFinder didn't need anyone to fill in the rest. "No Results" is a claim. It says we looked, and what you asked about isn't here. The app was making that claim to someone managing a blood thinner, about one of the foods they most need to check, before it had any idea whether it was true.
+
+The fix was mostly a matter of telling those cases apart. A canceled search doesn't get a say anymore. One that's still running shows that it's running. One that fails gets a second try, and if that fails too, the screen says "Search Unavailable" and offers to try again. "No Results" now means the search came back and found nothing.
+
+That was the morning.
+
+---
+
+KFinder also creates a reminder for your next INR test, the blood test that shows whether your warfarin dose is where it should be. The reminder lives in Apple's Reminders app. KFinder holds on to its ID so the home screen can show you when the next test is due.
+
+I'd always felt the way it kept track of that reminder was a little bit fragile, and I could never say why. So that afternoon I asked Claude to review it.
+
+The reason was a few lines of code. If KFinder couldn't find the reminder, it cleared the ID.
+
+On one phone, that's almost reasonable. But the ID syncs between your devices through one Apple service and the reminder syncs through another, and they can arrive in either order. Set up a new iPad and the ID might show up first. KFinder looks for the reminder, doesn't find it, and clears the ID. Then the cleared ID syncs back to your phone, where the reminder has been sitting all along, and now the phone has lost track of it too.
+
+We found that by reading the code. I never caught it in the act, so I can't tell you it ever happened to anyone. The reminder itself would have survived in the Reminders app. KFinder just wouldn't have known about it, and would have offered to create a new one.
+
+---
+
+The morning's bug was wrong on one screen, and the next search could put it right. The afternoon's bug wrote its mistake down and sent it to every device you own.
+
+And the device had no way to know better. "Deleted" and "not here yet" look identical from where it sits. Both of them look like nothing.
+
+Claude walked into the same trap while we were fixing it. Its design for a follow-up change had KFinder search through all of your reminders, and clear the ID only once that search confirmed the reminder was gone. It sounded careful. Partway through building it, Claude noticed that a full search on a device that's still waiting for the reminder finds nothing too. It was the same bug with a more thorough search in front of it, and it got dropped.
+
+Looking harder doesn't help when you're looking in a place the thing hasn't reached.
+
+So KFinder never clears that ID on its own now. It tells you it can't find your test reminder on this device, and that it may still be syncing or may have been deleted. Then it leaves the decision with the one person who might know.
+
+It isn't airtight. Create a new reminder while the original is still on its way, and you'll end up with 2 of them. For a blood test, I'd rather have 2 than none.
+
+---
+
+Last month, in [Prod has no test data](/blog/prod-has-no-test-data/), I wrote about the production bug that taught me to ask what my code does when there's no data. I said I've handled the empty case in every program I've written since.
+
+KFinder handled it. That's the uncomfortable part. Both of these bugs were in the code that handled the empty case. I'd remembered to ask what the app should do when it found nothing, and I'd answered: say so, and clean up.
+
+What I hadn't asked was how it knew.
+
+That's the question I'm adding to the habit. A search that finds nothing has told you about the search. It might also have told you about the world, but you have to know why it came back empty before you can say which. Until then, the code can say it didn't find anything. It shouldn't say there's nothing there, and it definitely shouldn't throw anything away.
+
+[KFinder on GitHub](https://github.com/robertwtucker/kfinderapp-ios).
